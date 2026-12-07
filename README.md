@@ -57,3 +57,20 @@ Bản đồng bộ toàn bộ thư mục dự án: Master Context, giả định
 - Cấu hình trong `src/auth.jsx`: `GOOGLE_CLIENT_ID` và `ALLOWED_EMAIL_HASHES` (SHA-256 của email viết thường).
 - Chỉ bật trên `*.github.io` và khi đã có Client ID. Artifact và file HTML mở offline không bị ảnh hưởng.
 - Đây không phải bảo mật thật: repo public nên số liệu vẫn tải được trực tiếp từ repo.
+
+## Quản trị người dùng (Google Sheet + Apps Script)
+
+Danh sách người được xem nằm trong một Google Sheet, do `apps-script/Code.gs` quản lý. Tab **Quản trị** trong web app chỉ hiện với chủ sở hữu và quản trị viên; tại đó thêm, khóa, đổi vai trò, xóa người dùng và xem nhật ký.
+
+Cài đặt một lần:
+1. Tạo Google Sheet mới, đặt tên "BP GOOMS – Users".
+2. Trong Sheet: Extensions > Apps Script. Xóa nội dung có sẵn, dán toàn bộ `apps-script/Code.gs`, bấm Save.
+3. Deploy > New deployment > chọn loại Web app. Execute as: **Me**. Who has access: **Anyone**. Bấm Deploy, cấp quyền khi được hỏi.
+4. Copy Web app URL (dạng `https://script.google.com/macros/s/.../exec`) và đặt vào `API_URL` trong `src/auth.jsx`, build lại.
+
+Quy tắc:
+- Chủ Sheet (người deploy) luôn là chủ sở hữu, không xóa hay khóa được.
+- Mọi yêu cầu đều kèm Google ID token, Apps Script kiểm tra với Google trước khi xử lý.
+- Sheet `Users`: email, role (admin/viewer), active, added_at, added_by, note. Sheet `Audit`: nhật ký mọi thay đổi và lần đăng nhập bị chặn.
+- Nếu Apps Script lỗi, `ALLOWED_EMAIL_HASHES` trong `src/auth.jsx` là đường vào dự phòng của chủ sở hữu.
+- Sửa `Code.gs` xong phải Deploy > Manage deployments > Edit > Version: New version thì mới có hiệu lực.

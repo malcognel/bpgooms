@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { createRoot } from 'react-dom/client';
 import {
   LayoutDashboard, Compass, Package, Wallet, LineChart, Flag, Upload, FileSpreadsheet, FileJson, Printer, Sparkles, RotateCcw,
-  Download, CheckCircle2, Circle, Menu, X, FileDown, Save, GraduationCap, Smile,
+  Download, CheckCircle2, Circle, Menu, X, FileDown, Save, GraduationCap, Smile, Users, LogOut,
 } from 'lucide-react';
 import { compute, alerts, fmtM, pct, div } from './engine.js';
 import { demoState, emptyState, BMC_KEYS, DATA_VERSION } from './demo.js';
@@ -11,7 +11,8 @@ import { Btn, Modal, Progress, cx } from './ui.jsx';
 import { Dashboard, Strategy, Products, CapexOpex, Finance, Roadmap } from './tabs.jsx';
 import { Guide, guideSteps } from './guide.jsx';
 import { Simple } from './simple.jsx';
-import { AuthGate } from './auth.jsx';
+import { AuthGate, isAdmin, session, signOut } from './auth.jsx';
+import { AdminTab } from './admin.jsx';
 
 const KEY = 'bpstudio.gooms.v3';
 const TABS = [
@@ -23,6 +24,8 @@ const TABS = [
   { id: 'lo-trinh', label: 'Lộ trình & Rủi ro', short: '90 ngày, risk matrix', icon: Flag, C: Roadmap },
   { id: 'de-hieu', label: 'Tóm tắt dễ hiểu', short: 'Không cần biết kế toán', icon: Smile, C: Simple },
 ];
+
+const ADMIN_TAB = { id: 'quan-tri', label: 'Quản trị', short: 'Người dùng, phân quyền', icon: Users, C: AdminTab };
 
 const load = () => {
   try { const raw = localStorage.getItem(KEY); if (raw) return validateJSON(JSON.parse(raw)); } catch (e) { /* storage unavailable */ }
@@ -66,9 +69,9 @@ function completeness(s) {
 
 function App() {
   const [state, setState] = useState(load);
-  const initial = TABS.some((t) => '#' + t.id === location.hash) ? location.hash.slice(1) : TABS[0].id;
+  const NAV = useMemo(() => (isAdmin() ? [...TABS, ADMIN_TAB] : TABS), []);
+  const initial = NAV.some((t) => '#' + t.id === location.hash) ? location.hash.slice(1) : TABS[0].id;
   const [tab, setTab] = useState(initial);
-  const NAV = TABS;
   const [toast, setToast] = useState(null);
   const [modal, setModal] = useState(null); // 'import' | 'reset' | 'demo' | 'print'
   const [nav, setNav] = useState(false);
@@ -90,7 +93,7 @@ function App() {
     return () => clearTimeout(t);
   }, [state]);
   useEffect(() => {
-    const h = () => { const id = location.hash.slice(1); if (TABS.some((t) => t.id === id)) setTab(id); };
+    const h = () => { const id = location.hash.slice(1); if (NAV.some((t) => t.id === id)) setTab(id); };
     window.addEventListener('hashchange', h); return () => window.removeEventListener('hashchange', h);
   }, []);
   useEffect(() => { if (!toast) return undefined; const t = setTimeout(() => setToast(null), 4200); return () => clearTimeout(t); }, [toast]);
@@ -137,7 +140,7 @@ function App() {
   }, [printAll, state]);
   const closePrint = () => { setModal(null); setPrintAll(false); };
 
-  const current = TABS.find((t) => t.id === tab) || TABS[0];
+  const current = NAV.find((t) => t.id === tab) || TABS[0];
   const props = { state, upd, r, al };
   const actions = (
     <>
@@ -181,6 +184,7 @@ function App() {
             ))}
           </ul>
           <button type="button" onClick={() => setModal('reset')} className="mt-3 w-full inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 py-2 text-[13px] text-slate-600 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50"><RotateCcw size={14} />Tạo dự án mới (Reset)</button>
+          {session() && <button type="button" onClick={signOut} className="mt-2 w-full inline-flex items-center justify-center gap-2 rounded-lg py-1.5 text-xs text-slate-500 hover:text-slate-800"><LogOut size={13} />Đăng xuất {session().email}</button>}
         </div>
       </aside>
       {nav && <div className="no-print fixed inset-0 z-30 bg-slate-900/30 lg:hidden" onClick={() => setNav(false)} />}
@@ -232,7 +236,7 @@ function App() {
             <>
               <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
                 <div>
-                  <div className="text-xs font-medium text-indigo-600">Phân hệ {TABS.indexOf(current) + 1}/{TABS.length}</div>
+                  <div className="text-xs font-medium text-indigo-600">Phân hệ {NAV.indexOf(current) + 1}/{NAV.length}</div>
                   <h2 className="text-2xl font-semibold tracking-tight">{current.label}</h2>
                 </div>
               </div>
