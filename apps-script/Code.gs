@@ -209,3 +209,9 @@ function lastAudit_(n) {
 function json_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
+
+// Chạy hàm này 1 lần trong trình soạn Apps Script (chọn testAuth > Run) để cấp quyền gọi Google kiểm tra token.
+function testAuth() {
+  const r = UrlFetchApp.fetch('https://oauth2.googleapis.com/tokeninfo?id_token=test', { muteHttpExceptions: true });
+  Logger.log('UrlFetch OK, HTTP ' + r.getResponseCode() + ' (400 là bình thường). Owner: ' + owner_());
+}
