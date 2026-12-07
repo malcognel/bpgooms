@@ -6,13 +6,13 @@
 //     Tạo hash: node -e "console.log(require('crypto').createHash('sha256').update('ten@gmail.com').digest('hex'))"
 import React, { useEffect, useRef, useState } from 'react';
 
-export const GOOGLE_CLIENT_ID = '';
+export const GOOGLE_CLIENT_ID = '55934168054-ov4803726jimvshcd0h55dchp3mqqtla.apps.googleusercontent.com';
 export const ALLOWED_EMAIL_HASHES = [];
 const GATED_HOSTS = [/\.github\.io$/];
 const KEY = 'bpstudio.auth';
 
 export const gateActive = () =>
-  !!GOOGLE_CLIENT_ID && GATED_HOSTS.some((r) => r.test(location.hostname));
+  !!GOOGLE_CLIENT_ID && ALLOWED_EMAIL_HASHES.length > 0 && GATED_HOSTS.some((r) => r.test(location.hostname));
 
 async function sha256(s) {
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
