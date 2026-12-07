@@ -51,3 +51,9 @@ Kết quả: `dist/index.html` (một file, mở trực tiếp bằng trình duy
 ## Hồ sơ kế hoạch (`gooms/`)
 
 Bản đồng bộ toàn bộ thư mục dự án: Master Context, giả định tài chính, Decision Log, Business Plan v1–v3, mô hình tài chính Excel, ma trận đối thủ, bản build app và các bản backup.
+
+## Đăng nhập Google (lớp khóa giao diện)
+
+- Cấu hình trong `src/auth.jsx`: `GOOGLE_CLIENT_ID` và `ALLOWED_EMAIL_HASHES` (SHA-256 của email viết thường).
+- Chỉ bật trên `*.github.io` và khi đã có Client ID. Artifact và file HTML mở offline không bị ảnh hưởng.
+- Đây không phải bảo mật thật: repo public nên số liệu vẫn tải được trực tiếp từ repo.

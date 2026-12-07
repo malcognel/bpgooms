@@ -11,6 +11,7 @@ import { Btn, Modal, Progress, cx } from './ui.jsx';
 import { Dashboard, Strategy, Products, CapexOpex, Finance, Roadmap } from './tabs.jsx';
 import { Guide, guideSteps } from './guide.jsx';
 import { Simple } from './simple.jsx';
+import { AuthGate } from './auth.jsx';
 
 const KEY = 'bpstudio.gooms.v3';
 const TABS = [
@@ -291,4 +292,4 @@ function App() {
   );
 }
 
-createRoot(document.getElementById('root')).render(<App />);
+createRoot(document.getElementById('root')).render(<AuthGate><App /></AuthGate>);
