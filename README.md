@@ -44,8 +44,8 @@ Kết quả: `dist/index.html` (một file, mở trực tiếp bằng trình duy
 ## Web app (GitHub Pages)
 
 - Link: https://malcognel.github.io/bpgooms/
-- Trang được phục vụ từ thư mục `docs/` (file `docs/index.html` là bản build của `node build.mjs`).
-- Cập nhật web app: sửa `src/`, chạy `node build.mjs`, chép `dist/index.html` sang `docs/index.html`, commit và push.
+- Pages đang phục vụ từ thư mục gốc: `index.html` ở gốc (và bản sao `docs/index.html`) là bản build của `node build.mjs`).
+- Cập nhật web app: sửa `src/`, chạy `node build.mjs`, chép `dist/index.html` sang `index.html` và `docs/index.html`, commit và push.
 - Repo và web app đang công khai: ai có link đều xem được toàn bộ số liệu.
 
 ## Hồ sơ kế hoạch (`gooms/`)
