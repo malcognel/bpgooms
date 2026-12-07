@@ -9,7 +9,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 export const GOOGLE_CLIENT_ID = '55934168054-ov4803726jimvshcd0h55dchp3mqqtla.apps.googleusercontent.com';
-export const API_URL = '';
+export const API_URL = 'https://script.google.com/macros/s/AKfycbykpYFfPPt0OXPrElaclcFyu_z97YodXm4Gfq511NEVXJkzMenCkGKS1jPKtd0NaJBX/exec';
 export const ALLOWED_EMAIL_HASHES = [
   '3445eef8358283857fe1ad6d488e18fe9ec3fdf0b085ff6831525603edbec790',
 ];
