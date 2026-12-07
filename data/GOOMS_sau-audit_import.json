@@ -1,0 +1,1176 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "GOOMS Studio – Bình Thạnh",
+    "industry": "Gốm thủ công có gu: workshop trải nghiệm + cafe + shop (trung cấp)",
+    "usp": "Gốm nặn tay từng chiếc cho người trẻ thành phố: tối giản, một chút Việt. Có món nhỏ 180–250k để bắt đầu, workshop kể chuyện theo chủ đề; founder là gương mặt thương hiệu.",
+    "icp": "Gen Z + Millennials tại TP.HCM, thu nhập ≥ 10tr/tháng, thích workshop và trải nghiệm, xem TikTok/Threads (70% DT; workshop nữ ~70%, sản phẩm ~50/50 giới). Khách du lịch tại TP.HCM (30% DT).",
+    "location": "Hẻm Ung Văn Khiêm, Bình Thạnh – ~40 m², thuê 12tr/tháng",
+    "openMonth": "03/2027"
+  },
+  "settings": {
+    "capital": 377000000,
+    "loanAmount": 300000000,
+    "loanRate": 0.1,
+    "loanStart": 1,
+    "loanMonths": 24,
+    "minCash": 40000000,
+    "depMonths": 36,
+    "setupRentMonths": 1,
+    "openDays": 30,
+    "taxMode": "revenue",
+    "revTaxPct": 0.045,
+    "citPct": 0.2,
+    "adsPct": 0.05,
+    "cardFeePct": 0.005,
+    "scenario": "base",
+    "momGrowth": 0,
+    "cogsAdj": 0,
+    "contingencyPct": 0.15,
+    "targetBE": 3,
+    "targetPayback": 9,
+    "revOverride": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      207765240
+    ]
+  },
+  "products": [
+    {
+      "id": "mxcu3c1a1jwsn",
+      "name": "Workshop gốm trải nghiệm 3h",
+      "cat": "Phễu",
+      "unit": "pax",
+      "price": 450000,
+      "cogs": 135000,
+      "feeUnit": 0,
+      "feePct": 0.04,
+      "lag": 0,
+      "vol": [
+        59,
+        78,
+        98,
+        117,
+        137,
+        137,
+        156,
+        176,
+        195,
+        215,
+        176,
+        117
+      ],
+      "note": "NVL+men+nung Latacita ~55k+hộp+ship = 135k; 20% khách qua OTA hoa hồng 20%",
+      "season": "ss-ws"
+    },
+    {
+      "id": "mxcu3c1b1ydyjg",
+      "name": "Tầng 1 – món nhỏ: cốc, chén, đĩa S (180–250k)",
+      "cat": "Chủ lực",
+      "unit": "sp",
+      "price": 220000,
+      "cogs": 80000,
+      "feeUnit": 4444.444444444444,
+      "feePct": 0.006666666666666667,
+      "lag": 0,
+      "vol": [
+        7.02,
+        9.18,
+        11.61,
+        12.69,
+        13.77,
+        13.77,
+        14.85,
+        16.2,
+        18.36,
+        18.36,
+        18.36,
+        9.18
+      ],
+      "note": "Đối chuẩn amaï: chén 120–220k, cốc quai 160–240k. 2/3 bán tại studio, 1/3 qua web (phí cổng TT + trợ ship đã chia đều).",
+      "season": "ss-pd"
+    },
+    {
+      "id": "mxcu3c1b1zumtu",
+      "name": "Tầng 2 – món chính: bát, đĩa M (380–480k)",
+      "cat": "Chủ lực",
+      "unit": "sp",
+      "price": 430000,
+      "cogs": 140000,
+      "feeUnit": 4444.444444444444,
+      "feePct": 0.006666666666666667,
+      "lag": 0,
+      "vol": [
+        10.53,
+        13.77,
+        17.415,
+        19.035,
+        20.655,
+        20.655,
+        22.275,
+        24.3,
+        27.54,
+        27.54,
+        27.54,
+        13.77
+      ],
+      "note": "Đối chuẩn amaï: bát M 420k, đĩa tròn M 490k. 2/3 bán tại studio, 1/3 qua web (phí cổng TT + trợ ship đã chia đều).",
+      "season": "ss-pd"
+    },
+    {
+      "id": "mxcu3c1b20ujn0",
+      "name": "Tầng 3 – món lớn: bát/đĩa L, bình (550k+)",
+      "cat": "Chủ lực",
+      "unit": "sp",
+      "price": 600000,
+      "cogs": 190000,
+      "feeUnit": 4444.444444444444,
+      "feePct": 0.006666666666666667,
+      "lag": 0,
+      "vol": [
+        4.212,
+        5.508,
+        6.966,
+        7.614,
+        8.262,
+        8.262,
+        8.91,
+        9.72,
+        11.016,
+        11.016,
+        11.016,
+        5.508
+      ],
+      "note": "amaï đĩa tròn L 590k, Indochine 660–880k. 2/3 bán tại studio, 1/3 qua web (phí cổng TT + trợ ship đã chia đều).",
+      "season": "ss-pd"
+    },
+    {
+      "id": "mxcu3c1b21jktw",
+      "name": "Set quà tặng (700–800k)",
+      "cat": "Chủ lực",
+      "unit": "sp",
+      "price": 750000,
+      "cogs": 240000,
+      "feeUnit": 4444.444444444444,
+      "feePct": 0.006666666666666667,
+      "lag": 0,
+      "vol": [
+        1.638,
+        2.142,
+        2.709,
+        2.961,
+        3.213,
+        3.213,
+        3.465,
+        3.78,
+        4.284,
+        4.284,
+        4.284,
+        2.142
+      ],
+      "note": "Set 2–3 món + hộp quà. 2/3 bán tại studio, 1/3 qua web (phí cổng TT + trợ ship đã chia đều).",
+      "season": "ss-pd"
+    },
+    {
+      "id": "mxcu3c1b4ccly",
+      "name": "Sản phẩm – Etsy quốc tế (giá 1,5x, bình quân 630k)",
+      "cat": "Chủ lực",
+      "unit": "sp",
+      "price": 630000,
+      "cogs": 138000,
+      "feeUnit": 0,
+      "feePct": 0.15,
+      "lag": 0,
+      "vol": [
+        2.6,
+        3.4000000000000004,
+        4.3,
+        4.7,
+        5.1000000000000005,
+        5.1000000000000005,
+        5.5,
+        6,
+        6.800000000000001,
+        6.800000000000001,
+        6.800000000000001,
+        3.4000000000000004
+      ],
+      "season": "ss-pd"
+    },
+    {
+      "id": "mxcu3c1b51qov",
+      "name": "Cafe – đồ uống",
+      "cat": "Phễu",
+      "unit": "ly",
+      "price": 55000,
+      "cogs": 16500,
+      "feeUnit": 0,
+      "feePct": 0,
+      "lag": 0,
+      "vol": [
+        300,
+        360,
+        450,
+        540,
+        600,
+        600,
+        660,
+        720,
+        780,
+        840,
+        780,
+        540
+      ],
+      "inAov": false,
+      "note": "Không tính vào AOV khách trả tiền (như sheet 7_ChiSo_KPI)",
+      "season": "ss-cf"
+    },
+    {
+      "id": "mxcu3c1b6kpbb",
+      "name": "Khóa bàn xoay cơ bản 8 buổi",
+      "cat": "Upsell",
+      "unit": "học viên",
+      "price": 3900000,
+      "cogs": 600000,
+      "feeUnit": 0,
+      "feePct": 0,
+      "lag": 0,
+      "vol": [
+        0,
+        0,
+        3,
+        3,
+        3,
+        3,
+        6,
+        6,
+        6,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "id": "mxcu3c1b77b85",
+      "name": "B2B teambuilding/trường học (25 pax/event)",
+      "cat": "Upsell",
+      "unit": "pax",
+      "price": 380000,
+      "cogs": 235000,
+      "feeUnit": 0,
+      "feePct": 0,
+      "lag": 1,
+      "vol": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "note": "UPSIDE (kịch bản U): chưa có khách, không tính vào bản gốc. NVL 135k/pax + trợ giảng/vận chuyển 2,5tr/event; thu tiền tháng sau"
+    },
+    {
+      "id": "mxcu3c1b88n5h",
+      "name": "Wholesale quà tặng DN (gia công ngoài)",
+      "cat": "Upsell",
+      "unit": "lô 1tr",
+      "price": 1000000,
+      "cogs": 450000,
+      "feeUnit": 0,
+      "feePct": 0,
+      "lag": 1,
+      "vol": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inAov": false,
+      "note": "UPSIDE (kịch bản U): chưa có khách, không tính vào bản gốc. Thu tiền tháng sau"
+    }
+  ],
+  "extraLines": [],
+  "capex": [
+    {
+      "id": "mxcu3c1b90ewc",
+      "name": "Đặt cọc mặt bằng (3 tháng)",
+      "amount": 36000000,
+      "type": "deposit"
+    },
+    {
+      "id": "mxcu3c1batxlx",
+      "name": "Cải tạo nhẹ, điện nước, nội thất, biển hiệu",
+      "amount": 40000000,
+      "type": "dep"
+    },
+    {
+      "id": "mxcu3c1bb5fv1",
+      "name": "Bàn xoay x3 (hàng VN)",
+      "amount": 24000000,
+      "type": "dep"
+    },
+    {
+      "id": "mxcu3c1bc3pvk",
+      "name": "Quầy bar + máy pha nhỏ + tủ mát",
+      "amount": 18000000,
+      "type": "dep"
+    },
+    {
+      "id": "mxcu3c1bdfytg",
+      "name": "Bàn workshop, kệ, dụng cụ, khuôn",
+      "amount": 10000000,
+      "type": "dep"
+    },
+    {
+      "id": "mxcu3c1bej86f",
+      "name": "Pháp lý (hộ KD, ATTP, PCCC), web, bao bì",
+      "amount": 7000000,
+      "type": "dep"
+    },
+    {
+      "id": "mxcu3c1bfawza",
+      "name": "Hàng tồn kho đầu kỳ (đất, men, NL cafe)",
+      "amount": 15000000,
+      "type": "inventory"
+    }
+  ],
+  "hr": [
+    {
+      "id": "mxcu3c1bgs121",
+      "title": "Hướng dẫn workshop (PT 6h, 25,5k/h)",
+      "qty": 2,
+      "base": 4590000,
+      "allow": 375000,
+      "start": 1
+    },
+    {
+      "id": "mxcu3c1bh3vs3",
+      "title": "Pha chế / bán hàng (PT 6h, 25,5k/h)",
+      "qty": 2,
+      "base": 4590000,
+      "allow": 375000,
+      "start": 1
+    },
+    {
+      "id": "mxcu3c1bik350",
+      "title": "Founder (Lâm) – sàn 15tr, 8% DT, trần 18tr",
+      "qty": 1,
+      "base": 15000000,
+      "pctRev": 0.08,
+      "cap": 18000000,
+      "allow": 0,
+      "start": 1
+    }
+  ],
+  "opex": [
+    {
+      "id": "mxcu3c1bjodjt",
+      "name": "Thuê mặt bằng 40 m²",
+      "amount": 12000000,
+      "group": "Mặt bằng"
+    },
+    {
+      "id": "mxcu3c1bkwfb2",
+      "name": "Điện (2 máy lạnh, máy pha; chưa có lò)",
+      "amount": 3500000,
+      "group": "Điện nước"
+    },
+    {
+      "id": "mxcu3c1blxf45",
+      "name": "Nước, internet",
+      "amount": 800000,
+      "group": "Điện nước"
+    },
+    {
+      "id": "mxcu3c1bm3ypd",
+      "name": "Phần mềm: POS + Shopify + kế toán",
+      "amount": 1300000,
+      "group": "Phần mềm"
+    },
+    {
+      "id": "mxcu3c1bnszff",
+      "name": "Dịch vụ kế toán/thuế",
+      "amount": 1500000,
+      "group": "Khác"
+    },
+    {
+      "id": "mxcu3c1bo06oi",
+      "name": "KOC/booking cố định",
+      "amount": 3000000,
+      "group": "Marketing"
+    },
+    {
+      "id": "mxcu3c1bp3lmq",
+      "name": "Bảo trì, vật tư tiêu hao, khác",
+      "amount": 1500000,
+      "group": "Khác"
+    }
+  ],
+  "bmc": {
+    "partners": [
+      "Latacita: nung thuê theo thể tích, thuê lò lớn 4,8tr",
+      "Người thân cho vay 300tr",
+      "Nhà cung cấp đất, men",
+      "Klook / KKday",
+      "KOC lifestyle HCM",
+      "Công ty, trường học (B2B)"
+    ],
+    "activities": [
+      "Founder làm sản phẩm độc bản",
+      "Vận hành 18 slot workshop/tuần",
+      "Sản xuất 4 video/tuần",
+      "Mở khóa bàn xoay, bán B2B"
+    ],
+    "resources": [
+      "Nhân hiệu founder Lê Ngọc Lâm",
+      "Studio 40 m² Bình Thạnh",
+      "3 bàn xoay, quầy bar",
+      "Tay nghề và gu thẩm mỹ"
+    ],
+    "value": [
+      "Gốm có gu, tối giản, một chút Việt",
+      "Handmade từng chiếc, có món nhỏ 180–250k để bắt đầu",
+      "Workshop kể chuyện theo chủ đề"
+    ],
+    "relations": [
+      "Cộng đồng theo dõi founder",
+      "Waitlist + early bird",
+      "Học viên khóa học quay lại"
+    ],
+    "channels": [
+      "Studio (workshop, cafe, shop)",
+      "Website Shopify",
+      "Instagram, Threads, Facebook",
+      "Google Maps",
+      "Etsy (quốc tế)"
+    ],
+    "segments": [
+      "Người trẻ HCM 18–45, thu nhập ≥ 10tr",
+      "Khách du lịch tại HCM",
+      "Doanh nghiệp, trường học"
+    ],
+    "costs": [
+      "Giá vốn trực tiếp ~32%",
+      "Định phí 58,5tr/tháng (thuê 12tr, PT 19,9tr, founder 15tr)",
+      "Nung Latacita: workshop ~55k, sp ~70k",
+      "Vay 300tr × 10%/năm, trả góp 24 kỳ từ T1 (12,5tr gốc + lãi giảm dần)",
+      "Ads 5% DT + KOC 3tr"
+    ],
+    "revenue": [
+      "Workshop 450k/pax (~48%)",
+      "Cafe 55k/ly (~25%)",
+      "Sản phẩm 3 tầng, bình quân 420k (~17%)",
+      "Khóa học 3,9tr (~10%)",
+      "Upside chưa tính: B2B + quà Tết DN"
+    ]
+  },
+  "competitors": [
+    {
+      "id": "mxcu3c1bqcms1",
+      "name": "amaï",
+      "type": "Thương hiệu gốm",
+      "location": "83 Xuân Thủy, Thảo Điền + nhiều cửa hàng",
+      "production": "Đổ khuôn; dòng Indigo nhuộm tay giới hạn",
+      "workshopPrice": "Không có",
+      "price": "Bát 50–620k (M 420k); đĩa 120–1.600k; cốc 200k; set quà 80k–2,7tr",
+      "channel": "Cửa hàng, web",
+      "strength": "Pastel, hình dáng không đều; thương hiệu mạnh nhất (Tripadvisor 4,9/526)",
+      "weakness": "Đổ khuôn nên không có tay nghề thủ công; nhân viên Thảo Điền bị chê thiếu kiên nhẫn; không có workshop",
+      "scores": {
+        "price": 3,
+        "design": 4,
+        "craft": 2,
+        "brand": 5,
+        "access": 4,
+        "experience": 1
+      },
+      "evidence": "Đã kiểm qua nguồn công khai (web amaï, Tripadvisor). Chưa đọc được số follow IG/FB.",
+      "threat": "Trung bình",
+      "counter": "Không đấu giá ở món nhỏ (bát S 140k); đấu bằng làm tay và câu chuyện. Giữ 420k cho món M.",
+      "source": "đã kiểm (web amaï, Tripadvisor)",
+      "verified": true
+    },
+    {
+      "id": "mxcu3c1bre6yr",
+      "name": "Grade B",
+      "type": "Thương hiệu gốm",
+      "location": "58 Lê Lợi Q1; Thảo Điền 14 Trần Ngọc Diện; Đồng Khởi; Hoàn Kiếm",
+      "production": "Outlet/lỗi nhẹ + hàng xưởng Việt, gồm amaï giảm giá",
+      "workshopPrice": "Không có",
+      "price": "Không công bố; ly giảm 50%",
+      "channel": "Cửa hàng điểm khách du lịch",
+      "strength": "Google 5,0/742, đóng gói đi máy bay, giá outlet",
+      "weakness": "Bán amaï giảm giá kéo khách quen xuống; không workshop; không có câu chuyện thủ công riêng",
+      "scores": {
+        "price": 4,
+        "design": 3,
+        "craft": 2,
+        "brand": 4,
+        "access": 4,
+        "experience": 1
+      },
+      "evidence": "Đã kiểm đánh giá; chưa xác minh giá. Chưa đọc được số follow IG/FB.",
+      "threat": "Cao",
+      "counter": "Rủi ro giá lớn nhất. Khảo giá thật; cân nhắc ký gửi GOOMS sau khi ổn định.",
+      "source": "đã kiểm đánh giá; chưa xác minh giá",
+      "verified": false
+    },
+    {
+      "id": "mxcu3c1bs7sxs",
+      "name": "MAY Kitchenware",
+      "type": "Thương hiệu gốm",
+      "location": "Gốc Hà Nội (80 Yên Phụ); trang Sài Gòn; 23-9 Nguyễn Quý Cảnh CHƯA kiểm",
+      "production": "Không rõ, có vẻ nhập hàng",
+      "workshopPrice": "Không có",
+      "price": "Không tìm thấy",
+      "channel": "Cửa hàng + cafe, Facebook",
+      "strength": "Cửa hàng + cafe chụp ảnh",
+      "weakness": "Chưa đủ dữ liệu; không thấy workshop",
+      "scores": {
+        "price": 3,
+        "design": 3,
+        "craft": 2,
+        "brand": 3,
+        "access": 2,
+        "experience": 1
+      },
+      "evidence": "Chưa xác minh. Chưa đọc được số follow IG/FB.",
+      "threat": "Thấp",
+      "counter": "Đi thực địa, chụp 10 món, ghi nguồn hàng.",
+      "source": "chưa xác minh",
+      "verified": false
+    },
+    {
+      "id": "mxcu3c1btag1s",
+      "name": "Gốm Sài Gòn",
+      "type": "Thương hiệu + workshop",
+      "location": "26 Lý Tự Trọng, 42 Nguyễn Huệ (Q1); 6C Tú Xương (Q3)",
+      "production": "Chọn từ nghệ nhân Bát Tràng, Biên Hòa, Bình Dương",
+      "workshopPrice": "Workshop 250–500k; sản phẩm không có giá niêm yết",
+      "price": "Workshop 250–500k; sản phẩm không có giá niêm yết",
+      "channel": "Cửa hàng, chus.vn, Facebook",
+      "strength": "Mộc mạc, team-building, giảng viên tiếng Anh",
+      "weakness": "Không phải xưởng riêng, thiết kế đơn giản, ít thương hiệu",
+      "scores": {
+        "price": 4,
+        "design": 2,
+        "craft": 3,
+        "brand": 2,
+        "access": 3,
+        "experience": 3
+      },
+      "evidence": "Đã kiểm vị trí; chưa xác minh giá. Chưa đọc được số follow IG/FB.",
+      "threat": "Trung bình",
+      "counter": "Đối thủ khách du lịch/đoàn, không đấu giá; học cách bán team-building.",
+      "source": "đã kiểm vị trí; chưa xác minh giá",
+      "verified": false
+    },
+    {
+      "id": "mxcu3c1butpkx",
+      "name": "Gốm Yên Lam",
+      "type": "Thương hiệu gốm",
+      "location": "Không tìm thấy",
+      "production": "Không rõ",
+      "workshopPrice": "Không có",
+      "price": "Chén 43–146k; đĩa 81–238k; tô 151–378k (v2, chưa kiểm)",
+      "channel": "Không rõ",
+      "strength": "Giá rẻ",
+      "weakness": "Không tìm thấy dấu vết online",
+      "scores": {
+        "price": 5,
+        "design": 2,
+        "craft": 2,
+        "brand": 1,
+        "access": 1,
+        "experience": 1
+      },
+      "evidence": "Chưa xác minh. Chưa đọc được số follow IG/FB.",
+      "threat": "Thấp",
+      "counter": "Chỉ dùng làm mốc giá sàn; xác minh còn hoạt động không.",
+      "source": "chưa xác minh",
+      "verified": false
+    },
+    {
+      "id": "mxcu3c1bvacs3",
+      "name": "ĐaKao Ceramic",
+      "type": "Thương hiệu gốm",
+      "location": "Chưa có link",
+      "production": "Không rõ",
+      "workshopPrice": "Không có",
+      "price": "Không rõ",
+      "channel": "Instagram (chưa xác nhận tài khoản)",
+      "strength": "Chưa xác minh",
+      "weakness": "Chưa xác minh",
+      "scores": {},
+      "evidence": "Chưa có dữ liệu để chấm (không tìm thấy web/giá). Cần đến tận nơi.",
+      "threat": "Thấp",
+      "counter": "Lâm gửi link IG/FB để chấm điểm.",
+      "source": "chưa xác minh",
+      "verified": false
+    },
+    {
+      "id": "mxcu3c1bwvogp",
+      "name": "Hey Camel Ceramics",
+      "type": "Thương hiệu + workshop",
+      "location": "331/8A Lê Văn Sỹ, Q3 (Wanderlog ghi tạm đóng)",
+      "production": "Thủ công thật từ 2015, bàn xoay đạp chân, lò nhập",
+      "workshopPrice": "Workshop 290–550k; khóa 8 buổi 3,45tr; không có giá sản phẩm",
+      "price": "Workshop 290–550k; khóa 8 buổi 3,45tr; không có giá sản phẩm",
+      "channel": "Instagram, truyền miệng, đặt hàng ở Work Café, PEMA, Collective Memory, Cocobox",
+      "strength": "Thủ công thật, bao bì phân hủy, giảng viên kiên nhẫn (Google 4,4/25)",
+      "weakness": "Khách chê chủ vội, ly đóng túi giấy mỏng, chờ nung 2–3 tuần, ít mẫu, kênh nhỏ",
+      "scores": {
+        "price": 3,
+        "design": 3,
+        "craft": 5,
+        "brand": 3,
+        "access": 2,
+        "experience": 4
+      },
+      "evidence": "Đã kiểm qua nguồn công khai. Chưa đọc được số follow IG/FB.",
+      "threat": "Trung bình",
+      "counter": "Học tay nghề thật; tránh lỗi đóng gói và chờ nung không báo tin.",
+      "source": "X",
+      "verified": true
+    },
+    {
+      "id": "mxcu3c1bxlt0n",
+      "name": "Nắng ceramics",
+      "type": "Thương hiệu gốm",
+      "location": "Gắn với lò Lái Thiêu (Bình Dương)",
+      "production": "Thủ công, vẽ tay, nung củi",
+      "workshopPrice": "Không có",
+      "price": "Không rõ",
+      "channel": "Facebook, Instagram, TikTok, triển lãm",
+      "strength": "Gốm Lái Thiêu kể chuyện, đội vẽ Gen Z",
+      "weakness": "Chưa có cửa hàng/workshop; giá chưa rõ",
+      "scores": {
+        "price": 4,
+        "design": 3,
+        "craft": 5,
+        "brand": 2,
+        "access": 3,
+        "experience": 1
+      },
+      "evidence": "Đã kiểm mô tả; chưa xác minh giá. Chưa đọc được số follow IG/FB.",
+      "threat": "Thấp",
+      "counter": "GOOMS cần nội dung TikTok/IG đều tay không kém.",
+      "source": "đã kiểm mô tả; chưa xác minh giá",
+      "verified": false
+    },
+    {
+      "id": "mxcu3c1byatho",
+      "name": "Haru Craft / Haru Cottage",
+      "type": "Studio workshop",
+      "location": "15/10 Nguyễn Huy Tưởng, Bình Thạnh (một nguồn thêm 19 Đường O, Q7)",
+      "production": "Nặn tay, sản phẩm nhỏ",
+      "workshopPrice": "5 ghim 350k; cốc 480k; tự do 580k; 2 sp 900k; trẻ em 580k; lớp tháng 3,6tr",
+      "price": "Chủ yếu bán workshop",
+      "channel": "Cafe kèm workshop, đặt trước",
+      "strength": "Phong cách Hàn tối giản, không khí hẻm yên tĩnh, cafe ngải cứu, bài Saigoneer",
+      "weakness": "Không thấy bàn xoay hay đồ bàn ăn, nhóm nhỏ 6–8, ít kênh online",
+      "scores": {
+        "price": 3,
+        "design": 4,
+        "craft": 3,
+        "brand": 3,
+        "access": 2,
+        "experience": 4
+      },
+      "evidence": "Đã kiểm qua nguồn công khai. Chưa đọc được số follow IG/FB.",
+      "threat": "Cao",
+      "counter": "Đối thủ trực tiếp ở Bình Thạnh. Đấu bằng bàn xoay và đồ bàn ăn dùng được.",
+      "source": "X",
+      "verified": true
+    },
+    {
+      "id": "mxcu3c1bzmj6y",
+      "name": "Clover Pottery Studio & Cafe",
+      "type": "Studio workshop",
+      "location": "193 Lê Quang Định, Bình Thạnh",
+      "production": "Nặn tay",
+      "workshopPrice": "250–450k",
+      "price": "Chủ yếu bán workshop",
+      "channel": "Cafe + workshop",
+      "strength": "Giá mềm, cho người mới",
+      "weakness": "Không bàn xoay, ít thông tin thương hiệu",
+      "scores": {
+        "price": 4,
+        "design": 2,
+        "craft": 2,
+        "brand": 1,
+        "access": 1,
+        "experience": 3
+      },
+      "evidence": "Đã kiểm qua nguồn công khai (nguồn quảng bá). Chưa đọc được số follow IG/FB.",
+      "threat": "Trung bình",
+      "counter": "Theo dõi giá, không cần phản ứng.",
+      "source": "đã kiểm (nguồn quảng bá)",
+      "verified": true
+    },
+    {
+      "id": "mxcu3c1b10yprc",
+      "name": "Gốm Quy Chân",
+      "type": "Studio workshop",
+      "location": "81/12 Huỳnh Mẫn Đạt, Bình Thạnh",
+      "production": "Lớp kỹ thuật, open studio",
+      "workshopPrice": "202k–3tr tùy lớp",
+      "price": "Chủ yếu bán workshop",
+      "channel": "Đăng ký trực tiếp",
+      "strength": "Lớp kỹ thuật sâu, nhận trẻ dưới 6 tuổi",
+      "weakness": "Ít thông tin online, không thấy bán sản phẩm",
+      "scores": {
+        "price": 4,
+        "design": 2,
+        "craft": 4,
+        "brand": 2,
+        "access": 1,
+        "experience": 3
+      },
+      "evidence": "Đã kiểm qua nguồn công khai (Vietcetera). Chưa đọc được số follow IG/FB.",
+      "threat": "Trung bình",
+      "counter": "Đối thủ khóa bàn xoay cùng quận; GOOMS khác bằng gắn sản phẩm và cafe.",
+      "source": "đã kiểm (Vietcetera)",
+      "verified": true
+    },
+    {
+      "id": "mxcu3c1b111v34",
+      "name": "Atelier de Zeynep",
+      "type": "Studio workshop",
+      "location": "Nguyễn Bá Huân, Thảo Điền",
+      "production": "Nặn tay, bàn xoay, vẽ gốm",
+      "workshopPrice": "Nặn tay 450k; bàn xoay 550k; vẽ gốm + đồ uống 420k (2 giờ)",
+      "price": "Chủ yếu bán workshop",
+      "channel": "Đặt online, cafe kèm",
+      "strength": "Nghệ nhân Pháp–Thổ Nhĩ Kỳ, khách ngoại quốc",
+      "weakness": "Chưa thấy bán đồ bàn ăn; ít thông tin đánh giá",
+      "scores": {
+        "price": 3,
+        "design": 3,
+        "craft": 4,
+        "brand": 2,
+        "access": 2,
+        "experience": 4
+      },
+      "evidence": "Đã kiểm qua nguồn công khai (website). Chưa đọc được số follow IG/FB.",
+      "threat": "Cao",
+      "counter": "Chuẩn giá bàn xoay 550k tại Thảo Điền. Đặt vé bàn xoay GOOMS 550k.",
+      "source": "đã kiểm (website)",
+      "verified": true
+    },
+    {
+      "id": "mxcu3c1b12w6u3",
+      "name": "Ceramic4You",
+      "type": "Studio workshop",
+      "location": "4 Lê Văn Miên, Thảo Điền",
+      "production": "Tự vẽ phôi có sẵn (90+ phôi, 30+ men)",
+      "workshopPrice": "Không công bố",
+      "price": "Chủ yếu bán workshop",
+      "channel": "Instagram, Facebook",
+      "strength": "Thân thiện trẻ em, lấy hàng nhanh",
+      "weakness": "Không làm gốm từ đất, định vị khác",
+      "scores": {
+        "price": 4,
+        "design": 2,
+        "craft": 1,
+        "brand": 2,
+        "access": 2,
+        "experience": 2
+      },
+      "evidence": "Đã kiểm qua nguồn công khai. Chưa đọc được số follow IG/FB.",
+      "threat": "Trung bình",
+      "counter": "Học cách rút ngắn thời gian lấy hàng.",
+      "source": "X",
+      "verified": true
+    },
+    {
+      "id": "mxcu3c1b1344m1",
+      "name": "Bopbi House",
+      "type": "Studio workshop",
+      "location": "6C Tú Xương, Q3",
+      "production": "Nặn tay và bàn xoay",
+      "workshopPrice": "450k/3 giờ gồm nung, men, giao",
+      "price": "Chủ yếu bán workshop",
+      "channel": "Đặt trước",
+      "strength": "Giá trọn gói, có buổi tối cuối tuần",
+      "weakness": "Chờ 15–20 ngày",
+      "scores": {
+        "price": 4,
+        "design": 2,
+        "craft": 3,
+        "brand": 2,
+        "access": 2,
+        "experience": 3
+      },
+      "evidence": "Đã kiểm qua nguồn công khai (nguồn quảng bá). Chưa đọc được số follow IG/FB.",
+      "threat": "Trung bình",
+      "counter": "Mốc giá 450k trọn gói là chuẩn thị trường.",
+      "source": "đã kiểm (nguồn quảng bá)",
+      "verified": true
+    },
+    {
+      "id": "mxcu3c1b14c0r5",
+      "name": "Meow Pottery Workshop",
+      "type": "Studio workshop",
+      "location": "100 Trần Quốc Toản, Q3",
+      "production": "Cơ bản",
+      "workshopPrice": "400k/3 giờ (hoặc 230–350k, nung tính riêng; hai nguồn mâu thuẫn)",
+      "price": "Chủ yếu bán workshop",
+      "channel": "Đặt trước",
+      "strength": "Nhóm nhỏ 4 người",
+      "weakness": "Phụ thu 50k quá giờ; nung/men có nguồn tính riêng",
+      "scores": {
+        "price": 4,
+        "design": 2,
+        "craft": 3,
+        "brand": 2,
+        "access": 2,
+        "experience": 3
+      },
+      "evidence": "Đã kiểm qua nguồn công khai (nguồn lệch). Chưa đọc được số follow IG/FB.",
+      "threat": "Trung bình",
+      "counter": "Kiểm lại giá khi đi thực địa.",
+      "source": "đã kiểm (nguồn lệch)",
+      "verified": true
+    },
+    {
+      "id": "mxcu3c1b15si9z",
+      "name": "Hiên Concept",
+      "type": "Studio workshop",
+      "location": "26 Nguyễn Bá Tòng, Tân Bình",
+      "production": "Bàn xoay",
+      "workshopPrice": "450k",
+      "price": "Chủ yếu bán workshop",
+      "channel": "Đặt trước",
+      "strength": "Nhiều khung giờ, có tối cuối tuần",
+      "weakness": "Ít thông tin đánh giá",
+      "scores": {
+        "price": 4,
+        "design": 2,
+        "craft": 3,
+        "brand": 2,
+        "access": 2,
+        "experience": 3
+      },
+      "evidence": "Đã kiểm qua nguồn công khai (nguồn quảng bá). Chưa đọc được số follow IG/FB.",
+      "threat": "Trung bình",
+      "counter": "Mốc giá 450k bàn xoay.",
+      "source": "đã kiểm (nguồn quảng bá)",
+      "verified": true
+    }
+  ],
+  "selfScore": {
+    "price": 3,
+    "craft": 4,
+    "design": 4,
+    "experience": 4,
+    "brand": 1,
+    "access": 3
+  },
+  "selfEvidence": "Chưa mở cửa nên “Độ nổi tiếng” = 1. Workshop 450k = đúng mặt bằng nặn tay (400–450k; bàn xoay 550k). Sản phẩm TB 420k. Founder đứng lớp và làm sản phẩm.",
+  "owners": [
+    "Lâm",
+    "Kế toán",
+    "Thầu thi công",
+    "PT workshop",
+    "PT cafe"
+  ],
+  "tasks": [
+    {
+      "id": "mxcu3c1b16uewm",
+      "phase": 1,
+      "title": "Khảo sát 100 mẫu (cầu workshop, giá 250–600k, kênh)",
+      "owner": "Lâm",
+      "done": false
+    },
+    {
+      "id": "mxcu3c1b179m7x",
+      "phase": 1,
+      "title": "Khảo ≥ 5 mặt bằng khu Ung Văn Khiêm, kiểm tra điện, nước, PCCC",
+      "owner": "Lâm",
+      "done": false
+    },
+    {
+      "id": "mxcu3c1b18cfmz",
+      "phase": 1,
+      "title": "Khảo giá tại May, amaï, Grade B, ĐaKao, Gốm Sài Gòn",
+      "owner": "Lâm",
+      "done": false
+    },
+    {
+      "id": "mxcu3c1b19x24r",
+      "phase": 1,
+      "title": "Chốt đối tác nung thuê (giá, đền bù vỡ, lịch lấy hàng)",
+      "owner": "Lâm",
+      "done": false
+    },
+    {
+      "id": "mxcu3c1b1ag7rj",
+      "phase": 1,
+      "title": "Ký hợp đồng thuê (cọc 3 tháng 36tr)",
+      "owner": "Lâm",
+      "done": false
+    },
+    {
+      "id": "mxcu3c1b1bg811",
+      "phase": 1,
+      "title": "Đăng ký hộ kinh doanh đa ngành",
+      "owner": "Kế toán",
+      "done": false
+    },
+    {
+      "id": "mxcu3c1b1cmfgl",
+      "phase": 1,
+      "title": "Cam kết ATTP cafe; PCCC; xác nhận thuế suất từng ngành",
+      "owner": "Kế toán",
+      "done": false
+    },
+    {
+      "id": "mxcu3c1b1dhtav",
+      "phase": 2,
+      "title": "Cải tạo, điện nước, nội thất (40tr)",
+      "owner": "Thầu thi công",
+      "done": false
+    },
+    {
+      "id": "mxcu3c1b1em7jt",
+      "phase": 2,
+      "title": "Tuyển 4 part-time (2 workshop biết xoay, 2 cafe)",
+      "owner": "Lâm",
+      "done": false
+    },
+    {
+      "id": "mxcu3c1b1fptsq",
+      "phase": 2,
+      "title": "Làm thử 20 sp, nung thử, tỷ lệ hỏng < 15%",
+      "owner": "Lâm",
+      "done": false
+    },
+    {
+      "id": "mxcu3c1b1gr8yw",
+      "phase": 2,
+      "title": "POS + Shopify đặt vé + hóa đơn điện tử",
+      "owner": "Lâm",
+      "done": false
+    },
+    {
+      "id": "mxcu3c1b1h5ico",
+      "phase": 1,
+      "title": "Bán trước 100 vé early bird 390k (điều kiện ký mặt bằng)",
+      "owner": "Lâm",
+      "done": false
+    },
+    {
+      "id": "mxcu3c1b1indey",
+      "phase": 1,
+      "title": "Gọi Latacita: nung 1 hay 2 lần, giá thuê nguyên lò, lịch lấy hàng",
+      "owner": "Lâm",
+      "done": false
+    },
+    {
+      "id": "mxcu3c1b1jesl5",
+      "phase": 1,
+      "title": "Thống nhất với người cho vay: trả góp 24 kỳ từ 03/2027, mỗi tháng 12,5tr gốc + lãi",
+      "owner": "Lâm",
+      "done": false
+    },
+    {
+      "id": "mxcu3c1b1kb14i",
+      "phase": 3,
+      "title": "Lắp 3 bàn xoay, quầy bar, bàn workshop",
+      "owner": "Lâm",
+      "done": false
+    },
+    {
+      "id": "mxcu3c1b1lakph",
+      "phase": 3,
+      "title": "Nhập đất, men, nguyên liệu cafe (tồn kho 15tr)",
+      "owner": "Lâm",
+      "done": false
+    },
+    {
+      "id": "mxcu3c1b1mrgqy",
+      "phase": 3,
+      "title": "Đào tạo SOP workshop + pha chế + POS (3 ngày)",
+      "owner": "Lâm",
+      "done": false
+    },
+    {
+      "id": "mxcu3c1b1nbihf",
+      "phase": 3,
+      "title": "Google Maps, Klook/KKday; xin 30 review",
+      "owner": "Lâm",
+      "done": false
+    },
+    {
+      "id": "mxcu3c1b1oof6k",
+      "phase": 3,
+      "title": "Mời 4 KOC + test ads Meta 5tr, đo CPA booking",
+      "owner": "Lâm",
+      "done": false
+    },
+    {
+      "id": "mxcu3c1b1p40n8",
+      "phase": 3,
+      "title": "Soft open 3 ngày cho khách trả trước",
+      "owner": "Lâm",
+      "done": false
+    },
+    {
+      "id": "mxcu3c1b1q9pon",
+      "phase": 3,
+      "title": "Grand opening",
+      "owner": "Lâm",
+      "done": false
+    },
+    {
+      "id": "mxcu3c1b22ht1v",
+      "phase": 1,
+      "title": "Cổng presale: ≥ 100 vé thì mở; 50–99 vé lùi 1 tháng; < 50 vé dừng (hạn 31/01/2027)",
+      "owner": "Lâm",
+      "done": false
+    },
+    {
+      "id": "mxcu3c1b234ckx",
+      "phase": 3,
+      "title": "Cài ngưỡng dừng lỗ vào sổ quỹ: DT T3 (05/2027) < 65,7tr, DT T6 (08/2027) < 67,9tr, lỗ EBITDA lũy kế > 100tr, tiền < 60tr",
+      "owner": "Kế toán",
+      "done": false
+    }
+  ],
+  "risks": [
+    {
+      "id": "mxcu3c1b1rcmm4",
+      "risk": "T1–T2 lấp đầy workshop < 15%",
+      "impact": "Cao",
+      "signal": "Booking tuần < 15 pax; waitlist chuyển đổi < 20%",
+      "action": "Bán trước 100 vé early bird; mở bán khóa học ngay T1; tăng KOC"
+    },
+    {
+      "id": "mxcu3c1b1s41gi",
+      "risk": "Nung thuê chậm 15–30 ngày, hỏng nung, giới hạn 4kg/thành 1,5cm",
+      "impact": "Cao",
+      "signal": "Khách chưa nhận hàng khi review đã lên; tỷ lệ vỡ > 15%",
+      "action": "Báo lịch từ lúc bán vé; làm thử 20 sp; ký đối tác dự phòng; hoãn mua lò nếu EBITDA lũy kế T6 < 30tr"
+    },
+    {
+      "id": "mxcu3c1b1te2cd",
+      "risk": "Doanh thu thấp hơn kế hoạch",
+      "impact": "Cao",
+      "signal": "Lớp 1: DT T3 (05/2027) < 65,7tr. Lớp 2: DT 2 tháng liền < 80% KH. DỪNG: DT T6 (08/2027) < 67,9tr, lỗ EBITDA lũy kế > 100tr hoặc tiền < 60tr",
+      "action": "Lớp 1: cắt ads còn 3%, founder giữ sàn. Lớp 2 (~14tr/tháng): mở 10:00–19:00 (PT −25%), bỏ KOC cố định, ads 2%, bỏ thưởng, tiết kiệm điện/bảo trì. Dừng: thu về workshop + online, trả lại mặt bằng"
+    },
+    {
+      "id": "mxcu3c1b1uxamv",
+      "risk": "Chưa có bằng chứng cầu workshop (chưa bán vé nào)",
+      "impact": "Cao",
+      "signal": "Số vé presale trước 31/01/2027",
+      "action": "Bán trước 100 vé 390k trước 31/01/2027: ≥ 100 vé thì mở; 50–99 vé hoãn khai trương 1 tháng; < 50 vé dừng"
+    },
+    {
+      "id": "mxcu3c1b1vfsne",
+      "risk": "Giá cao hơn amaï ở món nhỏ",
+      "impact": "Trung bình",
+      "signal": "Món nhỏ bán < 40% số món; sell-through < 60%",
+      "action": "Thang giá 3 tầng 180–250k / 380–480k / 550k+; kể chuyện handmade, không cạnh tranh giá"
+    },
+    {
+      "id": "mxcu3c1b1wcx1a",
+      "risk": "Cạnh tranh 4+ studio cùng quận",
+      "impact": "Trung bình",
+      "signal": "Giá workshop khu vực giảm; CPA booking > 60k",
+      "action": "Khác biệt bằng chủ đề kể chuyện + nhân hiệu founder; không giảm giá sâu"
+    },
+    {
+      "id": "mxcu3c1b1x99lv",
+      "risk": "Người dạy gốm đòi lương 35–50k/h",
+      "impact": "Trung bình",
+      "signal": "Tuyển > 3 tuần không được",
+      "action": "Kịch bản thận trọng đã tính 35k/h (+3,6tr/tháng); 1 PT phải dạy được bàn xoay"
+    }
+  ],
+  "dataVersion": "GOOMS v3 FINAL sau phỏng vấn audit + mùa vụ + trả góp vay 24 kỳ (07/12/2026, bản 12:18: DT T12 = T10; ma trận 16 đối thủ đã nghiên cứu)",
+  "seasons": [
+    {
+      "id": "ss-ws",
+      "name": "Workshop (trải nghiệm)",
+      "vals": [
+        0.98,
+        0.98,
+        1.07,
+        1.02,
+        0.93,
+        1.02,
+        1.02,
+        0.88,
+        0.93,
+        1.07,
+        0.98,
+        1.12
+      ],
+      "note": "Cao: 8/3, 30/4, nghỉ hè, 20/10, Noel. Thấp: mùa mưa T8–T9, mùa thi T5. Tết đã giảm sẵn trong sản lượng gốc."
+    },
+    {
+      "id": "ss-pd",
+      "name": "Sản phẩm & quà tặng",
+      "vals": [
+        1.28,
+        0.79,
+        1.14,
+        0.89,
+        0.84,
+        0.89,
+        0.84,
+        0.84,
+        0.99,
+        1.19,
+        1.09,
+        1.23
+      ],
+      "note": "Mùa quà: 8/3, Trung thu, 20/10, 20/11, Noel, sắm Tết. Sau Tết và giữa hè thấp."
+    },
+    {
+      "id": "ss-cf",
+      "name": "Cafe (thời tiết)",
+      "vals": [
+        1.05,
+        1,
+        1.05,
+        1.1,
+        1.05,
+        0.95,
+        0.95,
+        0.9,
+        0.9,
+        0.95,
+        1,
+        1.1
+      ],
+      "note": "Mùa khô nóng bán đồ lạnh tốt; mùa mưa chiều ít khách ghé."
+    }
+  ]
+}

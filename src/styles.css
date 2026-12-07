@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html { -webkit-text-size-adjust: 100%; }
+body { font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-feature-settings: 'cv11', 'ss01'; }
+input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
+.recharts-wrapper:focus, .recharts-surface:focus { outline: none; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@page { size: A4 landscape; margin: 10mm; }
+@media print {
+  html, body { background: #fff !important; }
+  .no-print, aside { display: none !important; }
+  .print-only { display: block !important; }
+  .print-main { padding-left: 0 !important; }
+  .print-header { position: static !important; backdrop-filter: none !important; border: 0 !important; }
+  main { padding: 0 !important; max-width: none !important; }
+  .print-break { break-before: page; page-break-before: always; }
+  .break-inside-avoid { break-inside: avoid; }
+  .kpi-grid { grid-template-columns: repeat(4, minmax(0,1fr)) !important; }
+  .phase-grid { grid-template-columns: repeat(3, minmax(0,1fr)) !important; }
+  .print-2col { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+  .shadow-sm, .shadow-md { box-shadow: none !important; }
+  .overflow-x-auto { overflow: visible !important; }
+  table { min-width: 0 !important; width: 100% !important; font-size: 9px !important; }
+  table input, table select, table textarea { font-size: 9px !important; padding: 1px 2px !important; border: 0 !important; width: 100% !important; min-width: 0 !important; }
+  td [class*="w-["] { width: auto !important; }
+  .sticky { position: static !important; }
+  .recharts-responsive-container { height: auto !important; }
+  .recharts-wrapper { width: 100% !important; height: auto !important; }
+  .recharts-wrapper > .recharts-surface { width: 100% !important; height: auto !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+.guide-hl { outline: 3px solid #6366f1; outline-offset: 4px; border-radius: 12px; scroll-margin-top: 96px; }
