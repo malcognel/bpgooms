@@ -1,0 +1,322 @@
+[
+ {
+  "name": "amaï",
+  "group": "A",
+  "location": "83 Xuân Thủy, Thảo Điền + nhiều cửa hàng",
+  "production": "Đổ khuôn; dòng Indigo nhuộm tay giới hạn",
+  "price": "Bát 50–620k (M 420k); đĩa 120–1.600k; cốc 200k; set quà 80k–2,7tr",
+  "channel": "Cửa hàng, web",
+  "strength": "Pastel, hình dáng không đều; thương hiệu mạnh nhất (Tripadvisor 4,9/526)",
+  "weakness": "Đổ khuôn nên không có tay nghề thủ công; nhân viên Thảo Điền bị chê thiếu kiên nhẫn; không có workshop",
+  "scores": {
+   "gia": 3,
+   "thiet_ke": 4,
+   "thu_cong": 2,
+   "thuong_hieu": 5,
+   "kenh": 4,
+   "workshop": 1
+  },
+  "verdict": "Không đấu giá ở món nhỏ (bát S 140k); đấu bằng làm tay và câu chuyện. Giữ 420k cho món M.",
+  "verified": "X (web amaï, Tripadvisor)"
+ },
+ {
+  "name": "Grade B",
+  "group": "A",
+  "location": "58 Lê Lợi Q1; Thảo Điền 14 Trần Ngọc Diện; Đồng Khởi; Hoàn Kiếm",
+  "production": "Outlet/lỗi nhẹ + hàng xưởng Việt, gồm amaï giảm giá",
+  "price": "Không công bố; ly giảm 50%",
+  "channel": "Cửa hàng điểm khách du lịch",
+  "strength": "Google 5,0/742, đóng gói đi máy bay, giá outlet",
+  "weakness": "Bán amaï giảm giá kéo khách quen xuống; không workshop; không có câu chuyện thủ công riêng",
+  "scores": {
+   "gia": 2,
+   "thiet_ke": 3,
+   "thu_cong": 2,
+   "thuong_hieu": 4,
+   "kenh": 4,
+   "workshop": 1
+  },
+  "verdict": "Rủi ro giá lớn nhất. Khảo giá thật; cân nhắc ký gửi GOOMS sau khi ổn định.",
+  "verified": "X đánh giá; CXM giá"
+ },
+ {
+  "name": "MAY Kitchenware",
+  "group": "A",
+  "location": "Gốc Hà Nội (80 Yên Phụ); trang Sài Gòn; 23-9 Nguyễn Quý Cảnh CHƯA kiểm",
+  "production": "Không rõ, có vẻ nhập hàng",
+  "price": "Không tìm thấy",
+  "channel": "Cửa hàng + cafe, Facebook",
+  "strength": "Cửa hàng + cafe chụp ảnh",
+  "weakness": "Chưa đủ dữ liệu; không thấy workshop",
+  "scores": {
+   "gia": 3,
+   "thiet_ke": 3,
+   "thu_cong": 2,
+   "thuong_hieu": 3,
+   "kenh": 2,
+   "workshop": 1
+  },
+  "verdict": "Đi thực địa, chụp 10 món, ghi nguồn hàng.",
+  "verified": "CXM"
+ },
+ {
+  "name": "Gốm Sài Gòn",
+  "group": "A+B",
+  "location": "26 Lý Tự Trọng, 42 Nguyễn Huệ (Q1); 6C Tú Xương (Q3)",
+  "production": "Chọn từ nghệ nhân Bát Tràng, Biên Hòa, Bình Dương",
+  "price": "Workshop 250–500k; sản phẩm không có giá niêm yết",
+  "channel": "Cửa hàng, chus.vn, Facebook",
+  "strength": "Mộc mạc, team-building, giảng viên tiếng Anh",
+  "weakness": "Không phải xưởng riêng, thiết kế đơn giản, ít thương hiệu",
+  "scores": {
+   "gia": 2,
+   "thiet_ke": 2,
+   "thu_cong": 3,
+   "thuong_hieu": 2,
+   "kenh": 3,
+   "workshop": 3
+  },
+  "verdict": "Đối thủ khách du lịch/đoàn, không đấu giá; học cách bán team-building.",
+  "verified": "X vị trí; CXM giá"
+ },
+ {
+  "name": "Gốm Yên Lam",
+  "group": "A",
+  "location": "Không tìm thấy",
+  "production": "Không rõ",
+  "price": "Chén 43–146k; đĩa 81–238k; tô 151–378k (v2, chưa kiểm)",
+  "channel": "Không rõ",
+  "strength": "Giá rẻ",
+  "weakness": "Không tìm thấy dấu vết online",
+  "scores": {
+   "gia": 1,
+   "thiet_ke": 2,
+   "thu_cong": 2,
+   "thuong_hieu": 1,
+   "kenh": 1,
+   "workshop": 1
+  },
+  "verdict": "Chỉ dùng làm mốc giá sàn; xác minh còn hoạt động không.",
+  "verified": "CXM"
+ },
+ {
+  "name": "ĐaKao Ceramic",
+  "group": "A",
+  "location": "Chưa có link",
+  "production": "Không rõ",
+  "price": "Không rõ",
+  "channel": "Instagram (chưa xác nhận tài khoản)",
+  "strength": "Chưa xác minh",
+  "weakness": "Chưa xác minh",
+  "scores": {
+   "gia": null,
+   "thiet_ke": null,
+   "thu_cong": null,
+   "thuong_hieu": null,
+   "kenh": null,
+   "workshop": null
+  },
+  "verdict": "Lâm gửi link IG/FB để chấm điểm.",
+  "verified": "CXM"
+ },
+ {
+  "name": "Hey Camel Ceramics",
+  "group": "A+B",
+  "location": "331/8A Lê Văn Sỹ, Q3 (Wanderlog ghi tạm đóng)",
+  "production": "Thủ công thật từ 2015, bàn xoay đạp chân, lò nhập",
+  "price": "Workshop 290–550k; khóa 8 buổi 3,45tr; không có giá sản phẩm",
+  "channel": "Instagram, truyền miệng, đặt hàng ở Work Café, PEMA, Collective Memory, Cocobox",
+  "strength": "Thủ công thật, bao bì phân hủy, giảng viên kiên nhẫn (Google 4,4/25)",
+  "weakness": "Khách chê chủ vội, ly đóng túi giấy mỏng, chờ nung 2–3 tuần, ít mẫu, kênh nhỏ",
+  "scores": {
+   "gia": 3,
+   "thiet_ke": 3,
+   "thu_cong": 5,
+   "thuong_hieu": 3,
+   "kenh": 2,
+   "workshop": 4
+  },
+  "verdict": "Học tay nghề thật; tránh lỗi đóng gói và chờ nung không báo tin.",
+  "verified": "X"
+ },
+ {
+  "name": "Nắng ceramics",
+  "group": "A",
+  "location": "Gắn với lò Lái Thiêu (Bình Dương)",
+  "production": "Thủ công, vẽ tay, nung củi",
+  "price": "Không rõ",
+  "channel": "Facebook, Instagram, TikTok, triển lãm",
+  "strength": "Gốm Lái Thiêu kể chuyện, đội vẽ Gen Z",
+  "weakness": "Chưa có cửa hàng/workshop; giá chưa rõ",
+  "scores": {
+   "gia": 2,
+   "thiet_ke": 3,
+   "thu_cong": 5,
+   "thuong_hieu": 2,
+   "kenh": 3,
+   "workshop": 1
+  },
+  "verdict": "GOOMS cần nội dung TikTok/IG đều tay không kém.",
+  "verified": "X mô tả; CXM giá"
+ },
+ {
+  "name": "Haru Craft / Haru Cottage",
+  "group": "B",
+  "location": "15/10 Nguyễn Huy Tưởng, Bình Thạnh (một nguồn thêm 19 Đường O, Q7)",
+  "production": "Nặn tay, sản phẩm nhỏ",
+  "price": "5 ghim 350k; cốc 480k; tự do 580k; 2 sp 900k; trẻ em 580k; lớp tháng 3,6tr",
+  "channel": "Cafe kèm workshop, đặt trước",
+  "strength": "Phong cách Hàn tối giản, không khí hẻm yên tĩnh, cafe ngải cứu, bài Saigoneer",
+  "weakness": "Không thấy bàn xoay hay đồ bàn ăn, nhóm nhỏ 6–8, ít kênh online",
+  "scores": {
+   "gia": 3,
+   "thiet_ke": 4,
+   "thu_cong": 3,
+   "thuong_hieu": 3,
+   "kenh": 2,
+   "workshop": 4
+  },
+  "verdict": "Đối thủ trực tiếp ở Bình Thạnh. Đấu bằng bàn xoay và đồ bàn ăn dùng được.",
+  "verified": "X"
+ },
+ {
+  "name": "Clover Pottery Studio & Cafe",
+  "group": "B",
+  "location": "193 Lê Quang Định, Bình Thạnh",
+  "production": "Nặn tay",
+  "price": "250–450k",
+  "channel": "Cafe + workshop",
+  "strength": "Giá mềm, cho người mới",
+  "weakness": "Không bàn xoay, ít thông tin thương hiệu",
+  "scores": {
+   "gia": 2,
+   "thiet_ke": 2,
+   "thu_cong": 2,
+   "thuong_hieu": 1,
+   "kenh": 1,
+   "workshop": 3
+  },
+  "verdict": "Theo dõi giá, không cần phản ứng.",
+  "verified": "X (nguồn quảng bá)"
+ },
+ {
+  "name": "Gốm Quy Chân",
+  "group": "B",
+  "location": "81/12 Huỳnh Mẫn Đạt, Bình Thạnh",
+  "production": "Lớp kỹ thuật, open studio",
+  "price": "202k–3tr tùy lớp",
+  "channel": "Đăng ký trực tiếp",
+  "strength": "Lớp kỹ thuật sâu, nhận trẻ dưới 6 tuổi",
+  "weakness": "Ít thông tin online, không thấy bán sản phẩm",
+  "scores": {
+   "gia": 2,
+   "thiet_ke": 2,
+   "thu_cong": 4,
+   "thuong_hieu": 2,
+   "kenh": 1,
+   "workshop": 3
+  },
+  "verdict": "Đối thủ khóa bàn xoay cùng quận; GOOMS khác bằng gắn sản phẩm và cafe.",
+  "verified": "X (Vietcetera)"
+ },
+ {
+  "name": "Atelier de Zeynep",
+  "group": "B",
+  "location": "Nguyễn Bá Huân, Thảo Điền",
+  "production": "Nặn tay, bàn xoay, vẽ gốm",
+  "price": "Nặn tay 450k; bàn xoay 550k; vẽ gốm + đồ uống 420k (2 giờ)",
+  "channel": "Đặt online, cafe kèm",
+  "strength": "Nghệ nhân Pháp–Thổ Nhĩ Kỳ, khách ngoại quốc",
+  "weakness": "Chưa thấy bán đồ bàn ăn; ít thông tin đánh giá",
+  "scores": {
+   "gia": 3,
+   "thiet_ke": 3,
+   "thu_cong": 4,
+   "thuong_hieu": 2,
+   "kenh": 2,
+   "workshop": 4
+  },
+  "verdict": "Chuẩn giá bàn xoay 550k tại Thảo Điền. Đặt vé bàn xoay GOOMS 550k.",
+  "verified": "X (website)"
+ },
+ {
+  "name": "Ceramic4You",
+  "group": "B",
+  "location": "4 Lê Văn Miên, Thảo Điền",
+  "production": "Tự vẽ phôi có sẵn (90+ phôi, 30+ men)",
+  "price": "Không công bố",
+  "channel": "Instagram, Facebook",
+  "strength": "Thân thiện trẻ em, lấy hàng nhanh",
+  "weakness": "Không làm gốm từ đất, định vị khác",
+  "scores": {
+   "gia": 2,
+   "thiet_ke": 2,
+   "thu_cong": 1,
+   "thuong_hieu": 2,
+   "kenh": 2,
+   "workshop": 2
+  },
+  "verdict": "Học cách rút ngắn thời gian lấy hàng.",
+  "verified": "X"
+ },
+ {
+  "name": "Bopbi House",
+  "group": "B",
+  "location": "6C Tú Xương, Q3",
+  "production": "Nặn tay và bàn xoay",
+  "price": "450k/3 giờ gồm nung, men, giao",
+  "channel": "Đặt trước",
+  "strength": "Giá trọn gói, có buổi tối cuối tuần",
+  "weakness": "Chờ 15–20 ngày",
+  "scores": {
+   "gia": 2,
+   "thiet_ke": 2,
+   "thu_cong": 3,
+   "thuong_hieu": 2,
+   "kenh": 2,
+   "workshop": 3
+  },
+  "verdict": "Mốc giá 450k trọn gói là chuẩn thị trường.",
+  "verified": "X (nguồn quảng bá)"
+ },
+ {
+  "name": "Meow Pottery Workshop",
+  "group": "B",
+  "location": "100 Trần Quốc Toản, Q3",
+  "production": "Cơ bản",
+  "price": "400k/3 giờ (hoặc 230–350k, nung tính riêng; hai nguồn mâu thuẫn)",
+  "channel": "Đặt trước",
+  "strength": "Nhóm nhỏ 4 người",
+  "weakness": "Phụ thu 50k quá giờ; nung/men có nguồn tính riêng",
+  "scores": {
+   "gia": 2,
+   "thiet_ke": 2,
+   "thu_cong": 3,
+   "thuong_hieu": 2,
+   "kenh": 2,
+   "workshop": 3
+  },
+  "verdict": "Kiểm lại giá khi đi thực địa.",
+  "verified": "X (nguồn lệch)"
+ },
+ {
+  "name": "Hiên Concept",
+  "group": "B",
+  "location": "26 Nguyễn Bá Tòng, Tân Bình",
+  "production": "Bàn xoay",
+  "price": "450k",
+  "channel": "Đặt trước",
+  "strength": "Nhiều khung giờ, có tối cuối tuần",
+  "weakness": "Ít thông tin đánh giá",
+  "scores": {
+   "gia": 2,
+   "thiet_ke": 2,
+   "thu_cong": 3,
+   "thuong_hieu": 2,
+   "kenh": 2,
+   "workshop": 3
+  },
+  "verdict": "Mốc giá 450k bàn xoay.",
+  "verified": "X (nguồn quảng bá)"
+ }
+]

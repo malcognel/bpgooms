@@ -40,3 +40,14 @@ Kết quả: `dist/index.html` (một file, mở trực tiếp bằng trình duy
 - Doanh thu nhập tay (`revOverride`, ví dụ T12 = T10) chỉ đi theo file JSON, không đi theo file Excel.
 - Ma trận đối thủ không nhập được từ Excel (chỉ xuất ra).
 - Điểm đối thủ là bản nháp từ nguồn công khai; một số giá chưa được kiểm chứng tại cửa hàng.
+
+## Web app (GitHub Pages)
+
+- Link: https://malcognel.github.io/bpgooms/
+- Trang được phục vụ từ thư mục `docs/` (file `docs/index.html` là bản build của `node build.mjs`).
+- Cập nhật web app: sửa `src/`, chạy `node build.mjs`, chép `dist/index.html` sang `docs/index.html`, commit và push.
+- Repo và web app đang công khai: ai có link đều xem được toàn bộ số liệu.
+
+## Hồ sơ kế hoạch (`gooms/`)
+
+Bản đồng bộ toàn bộ thư mục dự án: Master Context, giả định tài chính, Decision Log, Business Plan v1–v3, mô hình tài chính Excel, ma trận đối thủ, bản build app và các bản backup.
