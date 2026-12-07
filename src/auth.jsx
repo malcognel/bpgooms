@@ -7,7 +7,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 export const GOOGLE_CLIENT_ID = '55934168054-ov4803726jimvshcd0h55dchp3mqqtla.apps.googleusercontent.com';
-export const ALLOWED_EMAIL_HASHES = [];
+export const ALLOWED_EMAIL_HASHES = [
+  '3445eef8358283857fe1ad6d488e18fe9ec3fdf0b085ff6831525603edbec790',
+];
 const GATED_HOSTS = [/\.github\.io$/];
 const KEY = 'bpstudio.auth';
 
