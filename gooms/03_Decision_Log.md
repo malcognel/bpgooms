@@ -63,3 +63,12 @@ _Cập nhật cuối phiên 07/12/2026. Nguồn số liệu: `GOOMS_Mo_hinh_tai_
 1. Đọc file này rồi `GOOMS_Business_Plan_v3.md` mục 0 và 11.
 2. Xử lý việc mở 1, 4, 5 trước vì ảnh hưởng nhiều nhất đến số liệu.
 3. Khi có dữ liệu thật (giá, vé bán trước), chạy lại Excel và cập nhật web app.
+
+## 6. Phiên 07/12 13:20: GitHub + web app có đăng nhập
+| Quyết định | Chi tiết |
+|---|---|
+| Đưa toàn bộ dự án lên GitHub | Repo `malcognel/bpgooms`, giữ PUBLIC (Lâm chọn, đã được cảnh báo lộ số liệu vốn/vay/lương) |
+| Web app | https://malcognel.github.io/bpgooms/ , đăng nhập Google |
+| Quản lý người xem | Tab "8. Quản trị" + Google Sheet "BP GOOMS – Users" qua Apps Script; Lâm là chủ sở hữu |
+| Việc mở | Tạo nhánh `main` (chưa duyệt); cân nhắc chuyển private nếu chia sẻ rộng |
+Chi tiết kỹ thuật: `app/APP_HANDOFF.md`.

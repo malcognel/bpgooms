@@ -40,3 +40,13 @@
 - Lâm đi thử Haru Craft, Atelier de Zeynep, Grade B; sửa điểm và tick "Đã kiểm".
 - Chốt T12 = T10 có giữ không, rồi đồng bộ sang Excel.
 - Đề xuất chưa duyệt: thuê nguyên lò Latacita, PT workshop thứ 2 từ T5.
+
+## GitHub + web app đăng nhập Google (07/12/2026, 13:20)
+- Repo: https://github.com/malcognel/bpgooms (PUBLIC, Lâm chọn giữ public), nhánh `claude/project-thread-ei4ju2`, chưa có `main`.
+- Web app: https://malcognel.github.io/bpgooms/ (Pages phục vụ thư mục gốc; `index.html` và `docs/index.html` là bản build).
+- Cập nhật web: sửa `src/`, `node build.mjs`, chép `dist/index.html` sang `index.html` và `docs/index.html`, push.
+- Đăng nhập: Google Sign-In (Client ID 55934168054-ov48…), chỉ bật trên *.github.io. Artifact và HTML offline không bị chặn.
+- Quản trị người dùng: tab "8. Quản trị" (chỉ admin thấy) gọi Apps Script `app/apps-script/Code.gs`, gắn vào Google Sheet "BP GOOMS – Users" (tab Users, Audit). Chủ Sheet = chủ sở hữu, không xóa được. Đã chạy thật lúc 13:20.
+- Apps Script URL: https://script.google.com/macros/s/AKfycbzmM67O2UEhjXm3rIq2ZW6zeQ78L9L57Tifa4iISMsDaj0DVia0_typ8T8shOsuhtuZ/exec. Sửa Code.gs thì Deploy > Manage deployments > Edit > New version để giữ link.
+- Dự phòng: Gmail của Lâm (dạng hash) trong `ALLOWED_EMAIL_HASHES` vẫn vào được nếu Apps Script lỗi.
+- Giới hạn: repo public nên số liệu vẫn đọc được trên GitHub; đăng nhập chỉ chặn người xem thường. Khóa thật: repo private + Cloudflare Pages/Access.
