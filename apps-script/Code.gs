@@ -18,41 +18,54 @@ const USER_HEADERS = ['email', 'role', 'active', 'added_at', 'added_by', 'note']
 const AUDIT_HEADERS = ['time', 'actor', 'action', 'target', 'detail'];
 const ROLES = ['admin', 'viewer'];
 
-function doGet() {
-  setup_();
-  return json_({ ok: true, service: 'BP GOOMS users', owner: owner_() ? 'set' : 'missing' });
+// GET không tham số: kiểm tra sống. GET ?p=<json>&callback=<tên>: gọi API kiểu JSONP
+// (trình duyệt tải như <script>, không vướng CORS).
+function doGet(e) {
+  const prm = (e && e.parameter) || {};
+  if (!prm.p) {
+    setup_();
+    return json_({ ok: true, service: 'BP GOOMS users', owner: owner_() ? 'set' : 'missing' });
+  }
+  let out;
+  try { out = handle_(JSON.parse(prm.p)); } catch (err) { out = { ok: false, error: String(err && err.message || err) }; }
+  const cb = String(prm.callback || '');
+  if (!/^[A-Za-z_$][\w$]{0,63}$/.test(cb)) return json_(out);
+  return ContentService.createTextOutput(cb + '(' + JSON.stringify(out) + ');').setMimeType(ContentService.MimeType.JAVASCRIPT);
 }
 
 function doPost(e) {
   try {
-    const req = JSON.parse((e && e.postData && e.postData.contents) || '{}');
-    const email = verify_(req.idToken);
-    setup_();
-    const me = roleOf_(email);
-    if (!me) {
-      audit_(email, 'denied', email, '');
-      return json_({ ok: false, error: 'denied', email: email });
-    }
-    switch (req.action) {
-      case 'me':
-        return json_({ ok: true, email: email, role: me });
-      case 'list':
-        requireAdmin_(me);
-        return json_({ ok: true, users: listUsers_(), audit: lastAudit_(50), owner: owner_() });
-      case 'add':
-        requireAdmin_(me);
-        return json_(addUser_(email, req.email, req.role, req.note));
-      case 'update':
-        requireAdmin_(me);
-        return json_(updateUser_(email, req.email, req.role, req.active));
-      case 'remove':
-        requireAdmin_(me);
-        return json_(removeUser_(email, req.email));
-      default:
-        return json_({ ok: false, error: 'unknown action' });
-    }
+    return json_(handle_(JSON.parse((e && e.postData && e.postData.contents) || '{}')));
   } catch (err) {
     return json_({ ok: false, error: String(err && err.message || err) });
+  }
+}
+
+function handle_(req) {
+  const email = verify_(req.idToken);
+  setup_();
+  const me = roleOf_(email);
+  if (!me) {
+    audit_(email, 'denied', email, '');
+    return { ok: false, error: 'denied', email: email };
+  }
+  switch (req.action) {
+    case 'me':
+      return { ok: true, email: email, role: me };
+    case 'list':
+      requireAdmin_(me);
+      return { ok: true, users: listUsers_(), audit: lastAudit_(50), owner: owner_() };
+    case 'add':
+      requireAdmin_(me);
+      return addUser_(email, req.email, req.role, req.note);
+    case 'update':
+      requireAdmin_(me);
+      return updateUser_(email, req.email, req.role, req.active);
+    case 'remove':
+      requireAdmin_(me);
+      return removeUser_(email, req.email);
+    default:
+      return { ok: false, error: 'unknown action' };
   }
 }
 

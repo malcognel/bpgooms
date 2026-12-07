@@ -46,16 +46,31 @@ function loadGis() {
   });
 }
 
-// Gọi Apps Script. Content-Type text/plain để không cần CORS preflight.
+// Gọi Apps Script: thử POST (text/plain, không preflight); nếu trình duyệt chặn thì dùng JSONP qua GET.
+function jsonp(payload) {
+  return new Promise((resolve, reject) => {
+    const cb = '__bpgooms_' + Math.random().toString(36).slice(2);
+    const s = document.createElement('script');
+    const done = () => { delete window[cb]; s.remove(); clearTimeout(t); };
+    const t = setTimeout(() => { done(); reject(new Error('Apps Script không phản hồi (hết 20 giây).')); }, 20000);
+    window[cb] = (data) => { done(); resolve(data); };
+    s.onerror = () => { done(); reject(new Error('Không gọi được Apps Script. Kiểm tra lại bản Deploy mới nhất.')); };
+    s.src = API_URL + '?callback=' + cb + '&p=' + encodeURIComponent(JSON.stringify(payload));
+    document.head.appendChild(s);
+  });
+}
+
 export async function api(action, body = {}) {
   if (!API_URL) throw new Error('Chưa nối Apps Script (API_URL trống).');
   if (!current?.token || current.exp * 1000 < Date.now()) throw new Error('Phiên đăng nhập hết hạn, hãy đăng nhập lại.');
-  const res = await fetch(API_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({ ...body, action, idToken: current.token }),
-  });
-  const data = await res.json();
+  const payload = { ...body, action, idToken: current.token };
+  let data;
+  try {
+    const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+    data = await res.json();
+  } catch (e) {
+    data = await jsonp(payload);
+  }
   if (!data.ok) throw new Error(data.error || 'Lỗi máy chủ');
   return data;
 }
