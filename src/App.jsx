@@ -313,7 +313,7 @@ function App() {
       {undo && (
         <div role="status" className="no-print fixed bottom-4 left-1/2 z-[70] -translate-x-1/2 flex items-center gap-3 rounded-lg bg-slate-900 px-4 py-2.5 text-sm text-white shadow-xl">
           <span>{undo.msg}</span>
-          <button type="button" onClick={doUndo} className="rounded-md bg-white/15 px-2.5 py-1 font-semibold text-amber-300 hover:bg-white/25">Hoàn tác</button>
+          <button type="button" onClick={doUndo} className="rounded-md bg-white/15 px-2.5 py-1 font-semibold text-emerald-400 hover:bg-white/25 hover:text-emerald-300">Hoàn tác</button>
           <button type="button" aria-label="Đóng" onClick={() => setUndo(null)} className="text-slate-400 hover:text-white">×</button>
         </div>
       )}
