@@ -7,7 +7,7 @@ import {
 import { compute, alerts, fmtM, pct, div } from './engine.js';
 import { demoState, emptyState, BMC_KEYS, DATA_VERSION } from './demo.js';
 import { templateWorkbook, workbookBytes, importWorkbook, exportWorkbook, validateJSON } from './io.js';
-import { Btn, Modal, Progress, cx } from './ui.jsx';
+import { Btn, Modal, Progress, cx, DelCtx } from './ui.jsx';
 import { Dashboard, Strategy, Products, CapexOpex, Finance, Roadmap } from './tabs.jsx';
 import { Guide, guideSteps } from './guide.jsx';
 import { Simple } from './simple.jsx';
@@ -73,6 +73,9 @@ function App() {
   const initial = NAV.some((t) => '#' + t.id === location.hash) ? location.hash.slice(1) : TABS[0].id;
   const [tab, setTab] = useState(initial);
   const [toast, setToast] = useState(null);
+  const [ask, setAsk] = useState(null); // { label, run, undo }
+  const [undo, setUndo] = useState(null); // { label, fn }
+  const stateRef = useRef(null);
   const [modal, setModal] = useState(null); // 'import' | 'reset' | 'demo' | 'print'
   const [nav, setNav] = useState(false);
   const [guide, setGuide] = useState(() => { try { return localStorage.getItem('bpstudio.guide.seen') ? null : 0; } catch (e) { return null; } });
@@ -83,6 +86,21 @@ function App() {
   const reportRef = useRef('');
 
   const upd = useCallback((fn) => setState((s) => { const d = structuredClone(s); fn(d); return d; }), []);
+  stateRef.current = state;
+  const confirmDelete = useCallback((a) => setAsk(a), []);
+  const del = useCallback((label, fn) => setAsk({
+    label,
+    run: () => { const prev = stateRef.current; upd(fn); return () => setState(prev); },
+  }), [upd]);
+  const delApi = useMemo(() => Object.assign(del, { confirm: confirmDelete }), [del, confirmDelete]);
+  const doDelete = async () => {
+    const a = ask; setAsk(null);
+    try {
+      const restore = await a.run();
+      setUndo({ label: a.label, fn: restore || a.undo });
+    } catch (e) { say('Không xóa được: ' + e.message, 'err'); }
+  };
+  useEffect(() => { if (!undo) return undefined; const t = setTimeout(() => setUndo(null), 10000); return () => clearTimeout(t); }, [undo]);
   const r = useMemo(() => compute(state), [state]);
   const al = useMemo(() => alerts(state, r), [state, r]);
   const comp = useMemo(() => completeness(state), [state]);
@@ -154,6 +172,7 @@ function App() {
   );
 
   return (
+    <DelCtx.Provider value={delApi}>
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <input ref={fileRef} type="file" accept=".xlsx,.xls,.csv,.json" className="hidden" onChange={onFile} />
       {/* Sidebar */}
@@ -270,7 +289,7 @@ function App() {
       </Modal>
 
       <Modal open={modal === 'reset'} title="Tạo dự án mới?" onClose={() => setModal(null)}
-        footer={<><Btn onClick={() => setModal(null)}>Hủy</Btn><Btn icon={FileJson} onClick={doExportJson}>Sao lưu JSON trước</Btn><Btn variant="danger" icon={RotateCcw} onClick={() => { setState(emptyState()); setModal(null); go('chien-luoc'); say('Đã tạo dự án trống.'); }}>Xóa & tạo mới</Btn></>}>
+        footer={<><Btn onClick={() => setModal(null)}>Hủy</Btn><Btn icon={FileJson} onClick={doExportJson}>Sao lưu JSON trước</Btn><Btn variant="danger" icon={RotateCcw} onClick={() => { const prev = state; setState(emptyState()); setModal(null); go('chien-luoc'); setUndo({ label: 'toàn bộ dự án (đã tạo dự án trống)', fn: () => setState(prev) }); }}>Xóa & tạo mới</Btn></>}>
         Toàn bộ dữ liệu hiện tại trong trình duyệt sẽ bị thay bằng dự án trống. Nên xuất JSON trước nếu muốn giữ lại.
       </Modal>
 
@@ -288,11 +307,23 @@ function App() {
         Trang đã chuyển sang chế độ báo cáo: 6 phân hệ xếp liên tiếp, mỗi phân hệ một trang A4. Bấm <b>In ngay</b> rồi chọn "Lưu thành PDF". Nếu khung xem chặn hộp thoại in, bấm <b>Tải báo cáo để in</b>: mở file .html vừa tải, hộp thoại in tự bật.
       </Modal>
 
+      <Modal open={!!ask} title="Xác nhận xóa" onClose={() => setAsk(null)}
+        footer={<><Btn onClick={() => setAsk(null)}>Hủy</Btn><Btn variant="danger" onClick={doDelete}>Xóa</Btn></>}>
+        <p className="text-sm text-slate-700">Xóa {ask?.label}? Bạn có 10 giây để bấm “Hoàn tác” nếu nhầm.</p>
+      </Modal>
+      {undo && (
+        <div role="status" className="no-print fixed bottom-4 left-1/2 -translate-x-1/2 z-[70] flex items-center gap-3 rounded-lg bg-slate-900 px-4 py-3 text-sm text-white shadow-lg">
+          <span>Đã xóa {undo.label}.</span>
+          <button type="button" className="font-semibold text-indigo-300 hover:text-white"
+            onClick={async () => { const u = undo; setUndo(null); try { await u.fn(); say('Đã hoàn tác.'); } catch (e) { say('Không hoàn tác được: ' + e.message, 'err'); } }}>Hoàn tác</button>
+        </div>
+      )}
       {toast && (
         <div role="status" className={cx('no-print fixed bottom-4 right-4 z-[60] max-w-sm rounded-lg border px-4 py-3 text-sm shadow-lg',
           toast.tone === 'err' ? 'border-rose-200 bg-rose-50 text-rose-800' : toast.tone === 'warn' ? 'border-amber-200 bg-amber-50 text-amber-900' : 'border-emerald-200 bg-white text-slate-800')}>{toast.msg}</div>
       )}
     </div>
+    </DelCtx.Provider>
   );
 }
 

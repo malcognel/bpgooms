@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, createContext, useContext } from 'react';
 import { Plus, Trash2, X } from 'lucide-react';
 import { num } from './engine.js';
 
@@ -158,3 +158,8 @@ export function Progress({ value, tone = 'indigo' }) {
     </div>
   );
 }
+
+// Xóa có xác nhận + Hoàn tác. del(nhãn, (draft) => {...}) cho dữ liệu trong app;
+// confirmDelete({ label, run, undo }) cho thao tác bất đồng bộ (vd: xóa người dùng trên Sheet).
+export const DelCtx = createContext(null);
+export const useDel = () => useContext(DelCtx);

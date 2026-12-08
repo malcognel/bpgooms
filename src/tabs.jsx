@@ -7,7 +7,7 @@ import {
   RotateCcw, Wallet, TrendingUp, PiggyBank, Target, AlertTriangle, CheckCircle2, AlertCircle, Pencil, Plus, Check, X, Users, Building2,
   Receipt, SlidersHorizontal, Calculator, ListChecks, ShieldAlert, Swords, LayoutGrid, Package,
 } from 'lucide-react';
-import { Card, Btn, DelBtn, AddBtn, TextInput, NumInput, PctInput, SliderField, Field, Select, Th, Td, Badge, Progress, cx } from './ui.jsx';
+import { useDel, Card, Btn, DelBtn, AddBtn, TextInput, NumInput, PctInput, SliderField, Field, Select, Th, Td, Badge, Progress, cx } from './ui.jsx';
 import { fmt, fmtM, pct, num, div, sum, SCENARIOS, monthLabels, mixStats, hrUnitCost, calMonths, HOLIDAYS } from './engine.js';
 import { uid, BMC_KEYS } from './demo.js';
 import { CAPEX_TYPES } from './io.js';
@@ -201,13 +201,15 @@ export function Dashboard({ state, r, upd, al }) {
 
 /* ================= TAB 2: STRATEGY ================= */
 function BmcBlock({ k, label, items, upd, className }) {
+  const del = useDel();
   const [edit, setEdit] = useState(null); // index or 'new'
   const [txt, setTxt] = useState('');
   const save = () => {
     const v = txt.trim();
-    upd((d) => {
+    if (edit !== 'new' && !v) del('dòng này trong Business Model Canvas', (d) => { d.bmc[k].splice(edit, 1); });
+    else upd((d) => {
       const arr = d.bmc[k] || (d.bmc[k] = []);
-      if (edit === 'new') { if (v) arr.push(v); } else if (v) arr[edit] = v; else arr.splice(edit, 1);
+      if (edit === 'new') { if (v) arr.push(v); } else arr[edit] = v;
     });
     setEdit(null); setTxt('');
   };
@@ -233,7 +235,7 @@ function BmcBlock({ k, label, items, upd, className }) {
                 <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" />
                 <button type="button" className="flex-1 text-left text-[13px] text-slate-700 leading-snug" onClick={() => { setEdit(i); setTxt(it); }}>{it}</button>
                 <button type="button" aria-label="Sửa" onClick={() => { setEdit(i); setTxt(it); }} className="no-print opacity-0 group-hover/i:opacity-100 text-slate-400 hover:text-indigo-600"><Pencil size={13} /></button>
-                <button type="button" aria-label="Xóa" onClick={() => upd((d) => { d.bmc[k].splice(i, 1); })} className="no-print opacity-0 group-hover/i:opacity-100 text-slate-400 hover:text-rose-600"><X size={14} /></button>
+                <button type="button" aria-label="Xóa" onClick={() => del('dòng này trong Business Model Canvas', (d) => { d.bmc[k].splice(i, 1); })} className="no-print opacity-0 group-hover/i:opacity-100 text-slate-400 hover:text-rose-600"><X size={14} /></button>
               </div>
             )}
           </li>
@@ -295,6 +297,7 @@ const SELF = '__gooms';
 const scoreTone = (v) => (v >= 4 ? 'bg-emerald-100 text-emerald-800' : v >= 3 ? 'bg-slate-100 text-slate-700' : v > 0 ? 'bg-rose-100 text-rose-700' : 'bg-white text-slate-300');
 
 function CompetitorMatrix({ state, upd }) {
+  const del = useDel();
   const list = state.competitors;
   const self = state.selfScore || {};
   const rows = [{ id: SELF, name: (state.meta.name || 'Dự án của bạn').split('–')[0].trim() + ' (mình)', scores: self, self: true }, ...list];
@@ -328,7 +331,7 @@ function CompetitorMatrix({ state, upd }) {
                   <Td>{T('weakness', i)}</Td>
                   <Td>{T('source', i, 'text-slate-500', 'web, IG, đến tận nơi…')}</Td>
                   <Td className="text-center"><input type="checkbox" className="mt-2 h-4 w-4 accent-emerald-600 cursor-pointer" aria-label="Đã kiểm" checked={!!c.verified} onChange={(e) => upd((d) => { d.competitors[i].verified = e.target.checked; })} /></Td>
-                  <Td><DelBtn onClick={() => upd((d) => { d.competitors.splice(i, 1); })} /></Td>
+                  <Td><DelBtn onClick={() => del('đối thủ này', (d) => { d.competitors.splice(i, 1); })} /></Td>
                 </tr>
               ))}
               {!list.length && <tr><td colSpan={12} className="px-4 py-8 text-center text-slate-400">Chưa có đối thủ. Bấm "Thêm đối thủ".</td></tr>}
@@ -379,6 +382,7 @@ const CATS = ['Phễu', 'Chủ lực', 'Upsell'];
 const catTone = { 'Phễu': 'indigo', 'Chủ lực': 'emerald', 'Upsell': 'amber' };
 
 export function Products({ state, upd }) {
+  const del = useDel();
   const mx = mixStats(state);
   const labels = monthLabels(state.meta.openMonth).map((l) => l.split(' ·')[0]);
   const fullLabels = monthLabels(state.meta.openMonth);
@@ -427,7 +431,7 @@ export function Products({ state, upd }) {
                   <Td><Select cell value={x.p.season || ''} options={[{ value: '', label: 'Không' }, ...(state.seasons || []).map((g) => ({ value: g.id, label: g.name }))]} onChange={(v) => upd((d) => { d.products[i].season = v; })} className="w-[150px]" /></Td>
                   <Td><Select cell value={String(num(x.p.lag))} options={[{ value: '0', label: 'Thu ngay' }, { value: '1', label: 'Tháng sau' }]} onChange={(v) => upd((d) => { d.products[i].lag = num(v); })} className="w-[104px]" /></Td>
                   <Td className="text-center"><input type="checkbox" className="h-4 w-4 accent-indigo-600 cursor-pointer" aria-label="Tính vào AOV" checked={x.p.inAov !== false} onChange={(e) => upd((d) => { d.products[i].inAov = e.target.checked; })} /></Td>
-                  <Td><DelBtn onClick={() => upd((d) => { d.products.splice(i, 1); })} /></Td>
+                  <Td><DelBtn onClick={() => del('sản phẩm này', (d) => { d.products.splice(i, 1); })} /></Td>
                 </tr>
               ))}
               {!mx.rows.length && <tr><td colSpan={15} className="px-4 py-8 text-center text-slate-400">Chưa có sản phẩm. Bấm "Thêm SKU" hoặc Import Excel.</td></tr>}
@@ -463,7 +467,7 @@ export function Products({ state, upd }) {
                     return <Td key={m}><PctInput cell className={cx('w-[78px]', num(v) > 1.005 ? '!text-emerald-700' : num(v) < 0.995 ? '!text-rose-600' : '')} value={v} onChange={(nv) => upd((d) => { const a = Array.from({ length: 12 }, (_, j) => d.seasons[gi].vals?.[j] ?? 1); a[k] = nv; d.seasons[gi].vals = a; })} /></Td>;
                   })}
                   <Td className="text-right tabular-nums px-2 text-slate-500">{pct(sum((g.vals || []).map((x) => num(x ?? 1))) / 12, 0)}</Td>
-                  <Td><DelBtn onClick={() => upd((d) => { d.products.forEach((p) => { if (p.season === g.id) p.season = ''; }); d.seasons.splice(gi, 1); })} /></Td>
+                  <Td><DelBtn onClick={() => del('nhóm mùa vụ này', (d) => { d.products.forEach((p) => { if (p.season === g.id) p.season = ''; }); d.seasons.splice(gi, 1); })} /></Td>
                 </tr>
               ))}
               {!(state.seasons || []).length && <tr><td colSpan={15} className="px-5 py-4 text-[13px] text-slate-400 italic">Chưa có nhóm mùa vụ. Bấm "Thêm nhóm".</td></tr>}
@@ -499,6 +503,7 @@ export function Products({ state, upd }) {
 const OPEX_GROUPS = ['Mặt bằng', 'Điện nước', 'Phần mềm', 'Marketing', 'Khác'];
 
 export function CapexOpex({ state, upd, r }) {
+  const del = useDel();
   const s = state.settings, cx2 = r.cx;
   const labels = monthLabels(state.meta.openMonth).map((l) => l.split(' ·')[0]);
   const payrollRow = r.months.map((m) => m.payroll);
@@ -517,7 +522,7 @@ export function CapexOpex({ state, upd, r }) {
                   <Td><Select cell className="w-[150px]" value={c.type} options={Object.entries(CAPEX_TYPES).map(([value, label]) => ({ value, label }))} onChange={(v) => upd((d) => { d.capex[i].type = v; })} /></Td>
                   <Td><NumInput cell className="w-[150px] ml-auto" value={c.amount} min={0} onChange={(v) => upd((d) => { d.capex[i].amount = v; })} /></Td>
                   <Td className="text-right tabular-nums px-2 text-slate-500">{pct(div(c.amount, cx2.total))}</Td>
-                  <Td><DelBtn onClick={() => upd((d) => { d.capex.splice(i, 1); })} /></Td>
+                  <Td><DelBtn onClick={() => del('khoản CAPEX này', (d) => { d.capex.splice(i, 1); })} /></Td>
                 </tr>
               ))}
               <tr className="bg-slate-50/60">
@@ -555,7 +560,7 @@ export function CapexOpex({ state, upd, r }) {
                   <Td><NumInput cell className="w-[120px] ml-auto" value={h.allow} min={0} onChange={(v) => upd((d) => { d.hr[i].allow = v; })} /></Td>
                   <Td><Select cell className="w-[80px] ml-auto" value={String(h.start || 1)} options={Array.from({ length: 12 }, (_, j) => ({ value: String(j + 1), label: 'T' + (j + 1) }))} onChange={(v) => upd((d) => { d.hr[i].start = num(v); })} /></Td>
                   <Td className="text-right tabular-nums px-2 font-medium">{fmt(sum(r.months.map((m) => (m.m >= num(h.start || 1) ? num(h.qty) * hrUnitCost(h, m.rev) : 0))) / 12)}</Td>
-                  <Td><DelBtn onClick={() => upd((d) => { d.hr.splice(i, 1); })} /></Td>
+                  <Td><DelBtn onClick={() => del('vị trí nhân sự này', (d) => { d.hr.splice(i, 1); })} /></Td>
                 </tr>
               ))}
             </tbody>
@@ -584,7 +589,7 @@ export function CapexOpex({ state, upd, r }) {
                   <Td><Select cell className="w-[130px]" value={o.group} options={OPEX_GROUPS.includes(o.group) ? OPEX_GROUPS : [...OPEX_GROUPS, o.group]} onChange={(v) => upd((d) => { d.opex[i].group = v; })} /></Td>
                   <Td><NumInput cell className="w-[140px] ml-auto" value={o.amount} min={0} onChange={(v) => upd((d) => { d.opex[i].amount = v; })} /></Td>
                   <Td className="text-right tabular-nums px-2 text-slate-500">{fmt(num(o.amount) * 12)}</Td>
-                  <Td><DelBtn onClick={() => upd((d) => { d.opex.splice(i, 1); })} /></Td>
+                  <Td><DelBtn onClick={() => del('khoản định phí này', (d) => { d.opex.splice(i, 1); })} /></Td>
                 </tr>
               ))}
               <tr className="bg-slate-50/60 text-slate-600">
@@ -606,6 +611,7 @@ export function CapexOpex({ state, upd, r }) {
 
 /* ================= TAB 5: FINANCIAL ENGINE ================= */
 export function Finance({ state, upd, r }) {
+  const del = useDel();
   const s = state.settings;
   const labels = monthLabels(state.meta.openMonth);
   const [simDay, setSimDay] = useState(null);
@@ -735,7 +741,7 @@ export function Finance({ state, upd, r }) {
                     <Td key={m}><NumInput cell className="w-[96px]" value={x.vals?.[m]} min={0} onChange={(v) => upd((d) => { d.extraLines[i].vals = Array.from({ length: 12 }, (_, j) => num(d.extraLines[i].vals?.[j])); d.extraLines[i].vals[m] = v; })} /></Td>
                   ))}
                   <Td className="text-right tabular-nums px-2 font-medium">{fmt(sum(x.vals || []))}</Td>
-                  <Td><DelBtn onClick={() => upd((d) => { d.extraLines.splice(i, 1); })} /></Td>
+                  <Td><DelBtn onClick={() => del('dòng thu/chi bổ sung này', (d) => { d.extraLines.splice(i, 1); })} /></Td>
                 </tr>
               ))}
               {!(state.extraLines || []).length && <tr><td colSpan={16} className="px-5 py-4 text-[13px] text-slate-400 italic">Chưa có dòng nào. Bấm "Thêm dòng" để nhập khoản thu/chi theo kinh nghiệm của bạn.</td></tr>}
@@ -807,6 +813,7 @@ function NewTask({ phase, owners, upd }) {
 }
 
 export function Roadmap({ state, upd }) {
+  const del = useDel();
   const [owner, setOwner] = useState('');
   const done = state.tasks.filter((t) => t.done).length;
   const ownerOpts = [...new Set([...state.owners, ...state.tasks.map((t) => t.owner).filter(Boolean)])];
@@ -830,7 +837,7 @@ export function Roadmap({ state, upd }) {
                         <TextInput cell value={t.title} className={cx('!px-1 !py-0.5 text-[13px]', t.done && 'line-through text-slate-400')} onChange={(v) => upd((dd) => { dd.tasks[i].title = v; })} />
                         <Select cell value={t.owner} options={ownerOpts.includes(t.owner) ? ownerOpts : [...ownerOpts, t.owner]} onChange={(v) => upd((dd) => { dd.tasks[i].owner = v; })} className="!py-0 !px-1 text-xs text-slate-500 w-auto" />
                       </div>
-                      <DelBtn onClick={() => upd((dd) => { dd.tasks.splice(i, 1); })} />
+                      <DelBtn onClick={() => del('công việc này', (dd) => { dd.tasks.splice(i, 1); })} />
                     </li>
                   ))}
                 </ul>
@@ -841,7 +848,7 @@ export function Roadmap({ state, upd }) {
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-2 no-print">
           <span className="text-[13px] text-slate-600 flex items-center gap-1.5"><Users size={14} />Người phụ trách:</span>
-          {state.owners.map((o, i) => <span key={o} className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-xs text-slate-700">{o}<button type="button" aria-label={`Bỏ ${o}`} onClick={() => upd((d) => { d.owners.splice(i, 1); })} className="text-slate-400 hover:text-rose-600"><X size={12} /></button></span>)}
+          {state.owners.map((o, i) => <span key={o} className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-xs text-slate-700">{o}<button type="button" aria-label={`Bỏ ${o}`} onClick={() => del('người phụ trách này', (d) => { d.owners.splice(i, 1); })} className="text-slate-400 hover:text-rose-600"><X size={12} /></button></span>)}
           <input className="w-36 rounded-md border border-slate-200 px-2 py-1 text-[13px] focus:border-indigo-500 focus:outline-none" placeholder="Thêm người…" value={owner} onChange={(e) => setOwner(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter' && owner.trim()) { upd((d) => { if (!d.owners.includes(owner.trim())) d.owners.push(owner.trim()); }); setOwner(''); } }} />
         </div>
@@ -859,7 +866,7 @@ export function Roadmap({ state, upd }) {
                   <Td><select value={x.impact} onChange={(e) => upd((d) => { d.risks[i].impact = e.target.value; })} className={cx('w-full rounded-md border px-2 py-1.5 text-[13px] font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/30', impTone[x.impact])}>{IMPACT.map((l) => <option key={l}>{l}</option>)}</select></Td>
                   <Td><TextInput cell multiline rows={2} className="min-h-[40px] text-[13px]" value={x.signal} onChange={(v) => upd((d) => { d.risks[i].signal = v; })} /></Td>
                   <Td><TextInput cell multiline rows={2} className="min-h-[40px] text-[13px]" value={x.action} onChange={(v) => upd((d) => { d.risks[i].action = v; })} /></Td>
-                  <Td><DelBtn onClick={() => upd((d) => { d.risks.splice(i, 1); })} /></Td>
+                  <Td><DelBtn onClick={() => del('rủi ro này', (d) => { d.risks.splice(i, 1); })} /></Td>
                 </tr>
               ))}
               {!state.risks.length && <tr><td colSpan={5} className="px-4 py-8 text-center text-slate-400">Chưa có rủi ro nào.</td></tr>}
