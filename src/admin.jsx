@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Btn, useDel } from './ui.jsx';
+import { Btn, useAsk } from './ui.jsx';
 import { api, session, signOut, API_URL } from './auth.jsx';
 
 const ROLE_LABEL = { owner: 'Chủ sở hữu', admin: 'Quản trị', viewer: 'Chỉ xem', fallback: 'Chủ sở hữu (dự phòng)' };
@@ -8,7 +8,7 @@ const fmtTime = (t) => { const d = new Date(t); return isNaN(d) ? String(t || ''
 
 export function AdminTab() {
   const s = session();
-  const del = useDel();
+  const ask = useAsk();
   const [data, setData] = useState(null);
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
@@ -104,15 +104,13 @@ export function AdminTab() {
                         <td className="py-2 pr-3 text-xs text-slate-500">{u.added_by}</td>
                         <td className="py-2 pr-3 text-xs text-slate-500">{u.note}</td>
                         <td className="py-2 text-right">
-                          <Btn variant="danger" disabled={busy} onClick={() => del.confirm({
-                            label: `người dùng ${u.email}`,
-                            run: async () => { await api('remove', { email: u.email }); await load(); },
-                            undo: async () => {
+                          <Btn variant="danger" disabled={busy} onClick={() => ask(`người dùng ${u.email}`,
+                            async () => { await api('remove', { email: u.email }); await load(); },
+                            async () => {
                               await api('add', { email: u.email, role: u.role, note: u.note });
                               if (!u.active) await api('update', { email: u.email, active: false });
                               await load();
-                            },
-                          })}>Xóa</Btn>
+                            })}>Xóa</Btn>
                         </td>
                       </tr>
                     ))}

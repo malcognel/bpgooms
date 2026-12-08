@@ -43,7 +43,10 @@ export const IconBtn = ({ icon: Icon, label, className, ...p }) => (
     <Icon size={15} />
   </button>
 );
-export const DelBtn = (p) => <IconBtn icon={Trash2} label="Xóa" {...p} />;
+// Mọi thao tác xóa đi qua ConfirmCtx: hỏi xác nhận, sau đó hiện thanh "Hoàn tác".
+export const ConfirmCtx = createContext(null);
+export const useAsk = () => { const ask = useContext(ConfirmCtx); return ask || ((what, fn) => fn()); };
+export const DelBtn = ({ onClick, what, ...p }) => { const ask = useAsk(); return <IconBtn icon={Trash2} label="Xóa" onClick={() => ask(what || 'dòng này', onClick)} {...p} />; };
 export const AddBtn = ({ children = 'Thêm dòng', ...p }) => <Btn icon={Plus} size="sm" {...p}>{children}</Btn>;
 
 const inputCls = 'w-full rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20';
@@ -158,8 +161,3 @@ export function Progress({ value, tone = 'indigo' }) {
     </div>
   );
 }
-
-// Xóa có xác nhận + Hoàn tác. del(nhãn, (draft) => {...}) cho dữ liệu trong app;
-// confirmDelete({ label, run, undo }) cho thao tác bất đồng bộ (vd: xóa người dùng trên Sheet).
-export const DelCtx = createContext(null);
-export const useDel = () => useContext(DelCtx);

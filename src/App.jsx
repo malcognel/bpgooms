@@ -7,7 +7,7 @@ import {
 import { compute, alerts, fmtM, pct, div } from './engine.js';
 import { demoState, emptyState, BMC_KEYS, DATA_VERSION } from './demo.js';
 import { templateWorkbook, workbookBytes, importWorkbook, exportWorkbook, validateJSON } from './io.js';
-import { Btn, Modal, Progress, cx, DelCtx } from './ui.jsx';
+import { Btn, Modal, Progress, cx, ConfirmCtx } from './ui.jsx';
 import { Dashboard, Strategy, Products, CapexOpex, Finance, Roadmap } from './tabs.jsx';
 import { Guide, guideSteps } from './guide.jsx';
 import { Simple } from './simple.jsx';
@@ -73,9 +73,6 @@ function App() {
   const initial = NAV.some((t) => '#' + t.id === location.hash) ? location.hash.slice(1) : TABS[0].id;
   const [tab, setTab] = useState(initial);
   const [toast, setToast] = useState(null);
-  const [ask, setAsk] = useState(null); // { label, run, undo }
-  const [undo, setUndo] = useState(null); // { label, fn }
-  const stateRef = useRef(null);
   const [modal, setModal] = useState(null); // 'import' | 'reset' | 'demo' | 'print'
   const [nav, setNav] = useState(false);
   const [guide, setGuide] = useState(() => { try { return localStorage.getItem('bpstudio.guide.seen') ? null : 0; } catch (e) { return null; } });
@@ -85,22 +82,23 @@ function App() {
   const fileRef = useRef(null);
   const reportRef = useRef('');
 
-  const upd = useCallback((fn) => setState((s) => { const d = structuredClone(s); fn(d); return d; }), []);
-  stateRef.current = state;
-  const confirmDelete = useCallback((a) => setAsk(a), []);
-  const del = useCallback((label, fn) => setAsk({
-    label,
-    run: () => { const prev = stateRef.current; upd(fn); return () => setState(prev); },
-  }), [upd]);
-  const delApi = useMemo(() => Object.assign(del, { confirm: confirmDelete }), [del, confirmDelete]);
-  const doDelete = async () => {
-    const a = ask; setAsk(null);
-    try {
-      const restore = await a.run();
-      setUndo({ label: a.label, fn: restore || a.undo });
-    } catch (e) { say('Không xóa được: ' + e.message, 'err'); }
+  const stateRef = useRef(state); stateRef.current = state;
+  const [confirm, setConfirm] = useState(null); // { what, fn }
+  const [undo, setUndo] = useState(null); // { msg, prev, id }
+  const ask = useCallback((what, fn, undoFn) => setConfirm({ what, fn, undoFn }), []);
+  // Chạy một thao tác làm mất dữ liệu, giữ bản trước đó để bấm "Hoàn tác".
+  const withUndo = (msg, fn) => { const prev = stateRef.current; fn(); setUndo({ msg, prev, id: Date.now() }); };
+  const doUndo = async () => {
+    if (!undo) return;
+    const u = undo; setUndo(null);
+    try { if (u.undoFn) await u.undoFn(); else setState(u.prev); say('Đã hoàn tác.'); } catch (e) { say('Không hoàn tác được: ' + e.message, 'err'); }
+  };
+  // Thao tác xóa ngoài dữ liệu app (vd: người dùng trên Google Sheet): chạy fn (có thể async), Hoàn tác gọi undoFn.
+  const runRemote = async (c) => {
+    try { await c.fn(); setUndo({ msg: `Đã xóa ${c.what}.`, undoFn: c.undoFn, id: Date.now() }); } catch (e) { say('Không xóa được: ' + e.message, 'err'); }
   };
   useEffect(() => { if (!undo) return undefined; const t = setTimeout(() => setUndo(null), 10000); return () => clearTimeout(t); }, [undo]);
+  const upd = useCallback((fn) => setState((s) => { const d = structuredClone(s); fn(d); return d; }), []);
   const r = useMemo(() => compute(state), [state]);
   const al = useMemo(() => alerts(state, r), [state, r]);
   const comp = useMemo(() => completeness(state), [state]);
@@ -134,10 +132,10 @@ function App() {
     try {
       if (/\.json$/i.test(f.name)) {
         const next = validateJSON(JSON.parse(await f.text()));
-        setState(next); setModal(null); say('Đã khôi phục dự án từ JSON.');
+        withUndo('Đã khôi phục dự án từ JSON.', () => setState(next)); setModal(null);
       } else {
         const { next, done } = importWorkbook(await f.arrayBuffer(), state);
-        setState(next); setModal(null); say('Đã nhập: ' + done.join(', ') + '.');
+        withUndo('Đã nhập: ' + done.join(', ') + '.', () => setState(next)); setModal(null);
       }
     } catch (err) { say(err.message || 'File không đọc được.', 'err'); }
   };
@@ -172,7 +170,7 @@ function App() {
   );
 
   return (
-    <DelCtx.Provider value={delApi}>
+    <ConfirmCtx.Provider value={ask}>
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <input ref={fileRef} type="file" accept=".xlsx,.xls,.csv,.json" className="hidden" onChange={onFile} />
       {/* Sidebar */}
@@ -233,7 +231,7 @@ function App() {
               <div className="text-sm font-semibold text-amber-900">Có số liệu mới sau buổi phỏng vấn audit</div>
               <p className="mt-1 text-[13px] text-amber-900/80">Trình duyệt đang giữ bản cũ. Bản mới đã áp: vay 300tr lãi 10% trả góp 24 tháng, hệ số mùa vụ, lương founder sàn 15tr trần 18tr, PT 25,5k/h, bỏ B2B khỏi kế hoạch gốc, ngưỡng dừng lỗ, presale 100 vé. Kết quả: DT 1,57 tỷ, LN 155tr, hoàn vốn T10.</p>
               <div className="mt-3 flex flex-wrap gap-2">
-                <Btn variant="primary" icon={Sparkles} onClick={() => { setState(demoState()); say('Đã cập nhật số liệu sau phỏng vấn.'); }}>Cập nhật số liệu mới</Btn>
+                <Btn variant="primary" icon={Sparkles} onClick={() => setModal('demo')}>Cập nhật số liệu mới</Btn>
                 <Btn onClick={() => upd((d) => { d.dataVersion = DATA_VERSION; })}>Giữ bản của tôi</Btn>
               </div>
             </div>
@@ -289,12 +287,12 @@ function App() {
       </Modal>
 
       <Modal open={modal === 'reset'} title="Tạo dự án mới?" onClose={() => setModal(null)}
-        footer={<><Btn onClick={() => setModal(null)}>Hủy</Btn><Btn icon={FileJson} onClick={doExportJson}>Sao lưu JSON trước</Btn><Btn variant="danger" icon={RotateCcw} onClick={() => { const prev = state; setState(emptyState()); setModal(null); go('chien-luoc'); setUndo({ label: 'toàn bộ dự án (đã tạo dự án trống)', fn: () => setState(prev) }); }}>Xóa & tạo mới</Btn></>}>
+        footer={<><Btn onClick={() => setModal(null)}>Hủy</Btn><Btn icon={FileJson} onClick={doExportJson}>Sao lưu JSON trước</Btn><Btn variant="danger" icon={RotateCcw} onClick={() => { withUndo('Đã xóa và tạo dự án trống.', () => setState(emptyState())); setModal(null); go('chien-luoc'); }}>Xóa & tạo mới</Btn></>}>
         Toàn bộ dữ liệu hiện tại trong trình duyệt sẽ bị thay bằng dự án trống. Nên xuất JSON trước nếu muốn giữ lại.
       </Modal>
 
       <Modal open={modal === 'demo'} title="Nạp số liệu GOOMS sau phỏng vấn?" onClose={() => setModal(null)}
-        footer={<><Btn onClick={() => setModal(null)}>Hủy</Btn><Btn variant="primary" icon={Sparkles} onClick={() => { setState(demoState()); setModal(null); say('Đã nạp dữ liệu mẫu GOOMS v3 (kịch bản cơ sở).'); }}>Nạp dữ liệu mẫu</Btn></>}>
+        footer={<><Btn onClick={() => setModal(null)}>Hủy</Btn><Btn variant="primary" icon={Sparkles} onClick={() => { withUndo('Đã nạp bản GOOMS chuẩn.', () => setState(demoState())); setModal(null); }}>Nạp dữ liệu mẫu</Btn></>}>
         Thay dữ liệu hiện tại bằng GOOMS v3 bản FINAL sau audit (Excel 11:35, 07/12/2026): nguồn vốn 377tr (vay 300tr lãi 10%/năm, gốc trả 1 lần T12), B2B và quà Tết DN chuyển sang upside, sản phẩm bình quân 420k (thang 3 tầng), 4 PT 25,5k/h, founder sàn 15tr, trần 18tr. Kết quả: DT 1,56 tỷ, EBITDA 214tr (13,7%), LN sau lãi vay 146tr, hòa vốn ~T3, hoàn vốn T10, đáy tiền 147tr ở T3, tiền T12 sau trả nợ 84tr.
       </Modal>
 
@@ -307,23 +305,25 @@ function App() {
         Trang đã chuyển sang chế độ báo cáo: 6 phân hệ xếp liên tiếp, mỗi phân hệ một trang A4. Bấm <b>In ngay</b> rồi chọn "Lưu thành PDF". Nếu khung xem chặn hộp thoại in, bấm <b>Tải báo cáo để in</b>: mở file .html vừa tải, hộp thoại in tự bật.
       </Modal>
 
-      <Modal open={!!ask} title="Xác nhận xóa" onClose={() => setAsk(null)}
-        footer={<><Btn onClick={() => setAsk(null)}>Hủy</Btn><Btn variant="danger" onClick={doDelete}>Xóa</Btn></>}>
-        <p className="text-sm text-slate-700">Xóa {ask?.label}? Bạn có 10 giây để bấm “Hoàn tác” nếu nhầm.</p>
+      <Modal open={!!confirm} title={confirm ? `Xóa ${confirm.what}?` : ''} onClose={() => setConfirm(null)}
+        footer={<><Btn onClick={() => setConfirm(null)}>Hủy</Btn><Btn variant="danger" onClick={() => { const c = confirm; setConfirm(null); if (c.undoFn) runRemote(c); else withUndo(`Đã xóa ${c.what}.`, c.fn); }}>Xóa</Btn></>}>
+        <p className="text-sm text-slate-600">Lỡ tay thì bấm <b>Hoàn tác</b> ở góc dưới màn hình trong 10 giây sau khi xóa.</p>
       </Modal>
+
       {undo && (
-        <div role="status" className="no-print fixed bottom-4 left-1/2 -translate-x-1/2 z-[70] flex items-center gap-3 rounded-lg bg-slate-900 px-4 py-3 text-sm text-white shadow-lg">
-          <span>Đã xóa {undo.label}.</span>
-          <button type="button" className="font-semibold text-indigo-300 hover:text-white"
-            onClick={async () => { const u = undo; setUndo(null); try { await u.fn(); say('Đã hoàn tác.'); } catch (e) { say('Không hoàn tác được: ' + e.message, 'err'); } }}>Hoàn tác</button>
+        <div role="status" className="no-print fixed bottom-4 left-1/2 z-[70] -translate-x-1/2 flex items-center gap-3 rounded-lg bg-slate-900 px-4 py-2.5 text-sm text-white shadow-xl">
+          <span>{undo.msg}</span>
+          <button type="button" onClick={doUndo} className="rounded-md bg-white/15 px-2.5 py-1 font-semibold text-amber-300 hover:bg-white/25">Hoàn tác</button>
+          <button type="button" aria-label="Đóng" onClick={() => setUndo(null)} className="text-slate-400 hover:text-white">×</button>
         </div>
       )}
+
       {toast && (
         <div role="status" className={cx('no-print fixed bottom-4 right-4 z-[60] max-w-sm rounded-lg border px-4 py-3 text-sm shadow-lg',
           toast.tone === 'err' ? 'border-rose-200 bg-rose-50 text-rose-800' : toast.tone === 'warn' ? 'border-amber-200 bg-amber-50 text-amber-900' : 'border-emerald-200 bg-white text-slate-800')}>{toast.msg}</div>
       )}
     </div>
-    </DelCtx.Provider>
+    </ConfirmCtx.Provider>
   );
 }
 
